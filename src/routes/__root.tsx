@@ -85,6 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Móveis planejados sob medida em Goiânia e região. Projetos personalizados para cozinhas, dormitórios, banheiros e ambientes integrados.",
       },
       { name: "author", content: "Ambientar Móveis sob Medida" },
+      { name: "theme-color", content: "#242722" },
       { property: "og:site_name", content: "Ambientar Móveis sob Medida" },
       { property: "og:title", content: "Ambientar Móveis sob Medida | Goiânia" },
       {
@@ -99,6 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/ambientar-mark.svg", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/ambientar-mark.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

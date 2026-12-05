@@ -238,6 +238,88 @@ function InstagramMark() {
   );
 }
 
+
+function BrandMark({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        className="brand-mark-primary"
+        pathLength="100"
+        d="M12 53L31.5 10L52 53"
+      />
+      <path
+        className="brand-mark-crossbar"
+        pathLength="100"
+        d="M20.5 36.5H43.5"
+      />
+      <path
+        className="brand-mark-detail"
+        pathLength="100"
+        d="M31.5 36.5V53M8 53H18M46 53H56"
+      />
+    </svg>
+  );
+}
+
+function BrandPresentation() {
+  const [visible, setVisible] = useState(true);
+  const [leaving, setLeaving] = useState(false);
+
+  useEffect(() => {
+    const reducedMotion =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const leaveTimer = window.setTimeout(
+      () => setLeaving(true),
+      reducedMotion ? 180 : 2450,
+    );
+    const removeTimer = window.setTimeout(
+      () => setVisible(false),
+      reducedMotion ? 650 : 3300,
+    );
+
+    return () => {
+      window.clearTimeout(leaveTimer);
+      window.clearTimeout(removeTimer);
+    };
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <div
+      className={"brand-intro" + (leaving ? " is-leaving" : "")}
+      role="presentation"
+      aria-label="Apresentação da identidade visual Ambientar"
+    >
+      <div className="brand-intro-content">
+        <div className="brand-intro-mark">
+          <BrandMark className="brand-mark brand-mark-intro" />
+        </div>
+        <div className="brand-intro-wordmark">
+          <strong>ambientar</strong>
+          <span>MÓVEIS SOB MEDIDA</span>
+        </div>
+        <div className="brand-intro-rule" />
+        <p>ESPAÇOS PENSADOS. FEITOS PARA VOCÊ.</p>
+      </div>
+      <button
+        className="brand-intro-skip"
+        type="button"
+        onClick={() => setLeaving(true)}
+        aria-label="Pular apresentação da marca"
+      >
+        Pular <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+  );
+}
+
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
@@ -456,14 +538,12 @@ function Index() {
         Pular para o conteúdo
       </a>
       <div className="scroll-progress" aria-hidden="true" />
+      <BrandPresentation />
 
       <header className={"site-header" + (scrolled ? " is-scrolled" : "")}>
         <div className="header-inner">
           <a className="brand" href="#inicio" aria-label="Ambientar — início">
-            <span className="brand-symbol" aria-hidden="true">
-              <span />
-              <span />
-            </span>
+            <BrandMark className="brand-mark" />
             <span className="brand-copy">
               <strong>ambientar</strong>
               <small>MÓVEIS SOB MEDIDA</small>
@@ -1234,10 +1314,7 @@ function Index() {
         <div className="container footer-main">
           <div className="footer-brand-block">
             <a className="brand brand-footer" href="#inicio">
-              <span className="brand-symbol" aria-hidden="true">
-                <span />
-                <span />
-              </span>
+              <BrandMark className="brand-mark" />
               <span className="brand-copy">
                 <strong>ambientar</strong>
                 <small>MÓVEIS SOB MEDIDA</small>

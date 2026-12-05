@@ -505,3 +505,185 @@ img { display: block; max-width: 100%; }
     transition-duration: 0.01ms;
   }
 }
+
+
+/* Identidade visual Ambientar — monograma arquitetônico e apresentação motion */
+.brand { gap: 12px; }
+.brand-mark { display: block; width: 42px; height: 42px; flex: 0 0 auto; overflow: visible; }
+.brand-mark-primary,
+.brand-mark-crossbar,
+.brand-mark-detail {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.35;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  vector-effect: non-scaling-stroke;
+}
+.brand-mark-detail { stroke: #c9a98f; stroke-width: 1.8; }
+.brand-copy { gap: 0; }
+.brand-copy strong {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -1.35px;
+  line-height: .94;
+}
+.brand-copy small {
+  margin-top: 7px;
+  font-size: 7px;
+  font-weight: 650;
+  letter-spacing: 2.05px;
+  line-height: 1;
+}
+.brand-footer .brand-mark-detail { stroke: #d1ad91; }
+
+.brand-intro {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(184, 142, 108, .14), transparent 31rem),
+    #242722;
+  color: #f4f0e8;
+  opacity: 1;
+  transition: opacity 780ms cubic-bezier(.65, 0, .25, 1);
+}
+.brand-intro::before,
+.brand-intro::after {
+  position: absolute;
+  width: min(70vw, 620px);
+  height: min(70vw, 620px);
+  border: 1px solid rgba(244, 240, 232, .055);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+.brand-intro::after { width: min(54vw, 470px); height: min(54vw, 470px); border-color: rgba(201, 169, 143, .08); }
+.brand-intro.is-leaving { opacity: 0; pointer-events: none; }
+.brand-intro-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px;
+  text-align: center;
+}
+.brand-intro-mark {
+  display: grid;
+  width: 104px;
+  height: 104px;
+  place-items: center;
+  margin-bottom: 22px;
+}
+.brand-mark-intro { width: 100%; height: 100%; }
+.brand-mark-intro .brand-mark-primary,
+.brand-mark-intro .brand-mark-crossbar,
+.brand-mark-intro .brand-mark-detail {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.brand-mark-intro .brand-mark-primary {
+  animation: ambientar-mark-draw 1.2s .12s cubic-bezier(.65, 0, .25, 1) forwards;
+}
+.brand-mark-intro .brand-mark-crossbar {
+  animation: ambientar-mark-draw .55s .9s cubic-bezier(.65, 0, .25, 1) forwards;
+}
+.brand-mark-intro .brand-mark-detail {
+  animation: ambientar-mark-draw .65s 1.18s cubic-bezier(.65, 0, .25, 1) forwards;
+}
+.brand-intro-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(13px);
+  animation: ambientar-intro-rise .8s 1.02s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+.brand-intro-wordmark strong {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 6vw, 58px);
+  font-weight: 600;
+  letter-spacing: -.085em;
+  line-height: .95;
+}
+.brand-intro-wordmark span {
+  margin-top: 13px;
+  color: #c9a98f;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: .36em;
+}
+.brand-intro-rule {
+  width: min(210px, 48vw);
+  height: 1px;
+  margin-top: 27px;
+  background: linear-gradient(90deg, transparent, rgba(201,169,143,.8), transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: ambientar-intro-rule .85s 1.55s cubic-bezier(.65, 0, .25, 1) forwards;
+}
+.brand-intro-content > p {
+  margin: 19px 0 0;
+  color: rgba(244, 240, 232, .56);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .22em;
+  opacity: 0;
+  animation: ambientar-intro-rise .65s 1.85s ease forwards;
+}
+.brand-intro-skip {
+  position: absolute;
+  z-index: 2;
+  top: 26px;
+  right: max(24px, env(safe-area-inset-right));
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(244,240,232,.2);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(244,240,232,.72);
+  font-size: 10px;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+.brand-intro-skip:hover { border-color: rgba(244,240,232,.55); background: rgba(244,240,232,.06); color: #fff; }
+.brand-intro-skip span { color: #c9a98f; font-size: 13px; }
+@keyframes ambientar-mark-draw { to { stroke-dashoffset: 0; } }
+@keyframes ambientar-intro-rise { to { opacity: 1; transform: translateY(0); } }
+@keyframes ambientar-intro-rule { to { transform: scaleX(1); } }
+
+@media (max-width: 560px) {
+  .brand { gap: 9px; }
+  .brand-mark { width: 36px; height: 36px; }
+  .brand-copy strong { font-size: 19px; letter-spacing: -1.1px; }
+  .brand-copy small { margin-top: 6px; font-size: 6px; letter-spacing: 1.75px; }
+  .brand-intro-mark { width: 88px; height: 88px; margin-bottom: 20px; }
+  .brand-intro-wordmark strong { font-size: clamp(40px, 12vw, 52px); }
+  .brand-intro-wordmark span { font-size: 7px; letter-spacing: .29em; }
+  .brand-intro-content > p { font-size: 7px; letter-spacing: .15em; }
+  .brand-intro-skip { top: max(16px, env(safe-area-inset-top)); right: 16px; min-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-intro { transition-duration: .01ms; }
+  .brand-mark-intro .brand-mark-primary,
+  .brand-mark-intro .brand-mark-crossbar,
+  .brand-mark-intro .brand-mark-detail {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .brand-intro-wordmark,
+  .brand-intro-content > p {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .brand-intro-rule { transform: scaleX(1); animation: none; }
+}
