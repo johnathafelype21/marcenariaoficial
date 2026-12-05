@@ -79,6 +79,39 @@ const services = [
   },
 ];
 
+const introGallerySlides = [
+  {
+    number: "01 / 05",
+    caption: "Marcenaria planejada integrada ao ambiente.",
+    image: "https://images.unsplash.com/photo-1755288556391-c4911fa13627?auto=format&fit=crop&w=2200&q=88",
+    alt: "Sala de estar com painel de madeira e mobiliário planejado integrado ao ambiente",
+  },
+  {
+    number: "02 / 05",
+    caption: "Cozinha planejada com madeira natural e linhas contemporâneas.",
+    image: "https://images.unsplash.com/photo-1771371282665-545256b20dca?auto=format&fit=crop&w=2200&q=88",
+    alt: "Cozinha contemporânea com armários de madeira, bancada clara e ampla iluminação natural",
+  },
+  {
+    number: "03 / 05",
+    caption: "Closet sob medida com organização e iluminação integrada.",
+    image: "https://images.unsplash.com/photo-1752407828514-660d6945d392?auto=format&fit=crop&w=2200&q=88",
+    alt: "Closet de madeira com armários planejados, prateleiras e iluminação suave",
+  },
+  {
+    number: "04 / 05",
+    caption: "Gabinete de banheiro com acabamento amadeirado.",
+    image: "https://images.unsplash.com/photo-1763485956235-0f9a1217f58c?auto=format&fit=crop&w=2200&q=88",
+    alt: "Banheiro contemporâneo com gabinete suspenso de madeira e bancada em pedra",
+  },
+  {
+    number: "05 / 05",
+    caption: "Home office com bancada e nichos desenhados sob medida.",
+    image: "https://images.unsplash.com/photo-1772475385529-92037713a057?auto=format&fit=crop&w=2200&q=88",
+    alt: "Escritório residencial com bancada de madeira e estantes planejadas iluminadas",
+  },
+];
+
 const steps = [
   {
     number: "01",
@@ -270,43 +303,28 @@ function Index() {
 
   useEffect(() => {
     const root = document.documentElement;
+    const gallery = document.querySelector<HTMLElement>(".intro-gallery-scroll");
     const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    const parallaxImage = document.querySelector<HTMLImageElement>(".intro-parallax img");
     let frame = 0;
     let reducedMotion = motionPreference?.matches ?? false;
 
-    const clearParallax = () => {
-      root.style.setProperty("--hero-shift", "0px");
-      root.style.setProperty("--scroll-progress", "0");
-      root.style.setProperty("--intro-parallax-x", "0px");
-      root.style.setProperty("--intro-parallax-y", "0px");
-      root.style.setProperty("--intro-parallax-scale", "1.08");
+    const clearGalleryMotion = () => {
+      root.style.setProperty("--gallery-progress", "0");
+      root.style.setProperty("--gallery-offset", "0%");
+      root.style.setProperty("--gallery-parallax", "0px");
     };
 
     const update = () => {
-      if (reducedMotion || frame) return;
+      if (reducedMotion || frame || !gallery) return;
 
       frame = window.requestAnimationFrame(() => {
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        const scrollProgress = maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0;
-        root.style.setProperty("--scroll-progress", String(scrollProgress));
-        root.style.setProperty("--hero-shift", `${Math.min(window.scrollY * 0.12, 92)}px`);
+        const scrollDistance = Math.max(gallery.offsetHeight - window.innerHeight, 1);
+        const bounds = gallery.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, -bounds.top / scrollDistance));
 
-        const bounds = parallaxImage?.parentElement?.getBoundingClientRect();
-        if (bounds) {
-          const sectionProgress = Math.max(
-            0,
-            Math.min(1, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)),
-          );
-          const maxShift = window.innerWidth <= 600 ? 42 : window.innerWidth <= 900 ? 64 : 88;
-          const horizontalOffset = (0.5 - sectionProgress) * maxShift * 2;
-          const verticalOffset = (0.5 - sectionProgress) * -20;
-
-          root.style.setProperty("--intro-parallax-x", `${horizontalOffset.toFixed(2)}px`);
-          root.style.setProperty("--intro-parallax-y", `${verticalOffset.toFixed(2)}px`);
-          root.style.setProperty("--intro-parallax-scale", "1.08");
-        }
-
+        root.style.setProperty("--gallery-progress", progress.toFixed(4));
+        root.style.setProperty("--gallery-offset", `${(-progress * 80).toFixed(4)}%`);
+        root.style.setProperty("--gallery-parallax", `${((0.5 - progress) * 56).toFixed(2)}px`);
         frame = 0;
       });
     };
@@ -316,7 +334,7 @@ function Index() {
       if (reducedMotion) {
         if (frame) window.cancelAnimationFrame(frame);
         frame = 0;
-        clearParallax();
+        clearGalleryMotion();
       } else {
         update();
       }
@@ -340,11 +358,7 @@ function Index() {
         motionPreference?.removeListener?.(syncMotionPreference);
       }
       if (frame) window.cancelAnimationFrame(frame);
-      root.style.removeProperty("--hero-shift");
-      root.style.removeProperty("--scroll-progress");
-      root.style.removeProperty("--intro-parallax-x");
-      root.style.removeProperty("--intro-parallax-y");
-      root.style.removeProperty("--intro-parallax-scale");
+      clearGalleryMotion();
     };
   }, []);
 
@@ -482,16 +496,21 @@ function Index() {
               </a>
             </div>
           </div>
-          <div className="container intro-image-wrap intro-parallax reveal">
-            <img
-              src="https://images.unsplash.com/photo-1755288556391-c4911fa13627?auto=format&fit=crop&w=2000&q=88"
-              alt="Sala de estar com mobiliário em madeira e painel planejado, fotografada para um projeto de marcenaria"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="image-caption">
-              <span>01 / 04</span>
-              <span>Marcenaria planejada integrada ao ambiente.</span>
+          <div className="container intro-gallery-scroll" aria-label="Galeria de ambientes planejados">
+            <div className="intro-gallery-sticky">
+              <div className="intro-gallery-viewport">
+                <div className="intro-gallery-track">
+                  {introGallerySlides.map((slide) => (
+                    <figure className="intro-gallery-slide" key={slide.number}>
+                      <img src={slide.image} alt={slide.alt} loading="lazy" decoding="async" />
+                      <figcaption className="image-caption">
+                        <span>{slide.number}</span>
+                        <span>{slide.caption}</span>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
           <div className="container cabinet-gallery reveal">
