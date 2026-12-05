@@ -123,6 +123,7 @@ function Index() {
     const root = document.documentElement;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
+    const parallaxImage = document.querySelector<HTMLImageElement>(".intro-parallax img");
     const update = () => {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
@@ -130,14 +131,18 @@ function Index() {
         const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
         root.style.setProperty("--scroll-progress", String(progress));
         root.style.setProperty("--hero-shift", Math.min(window.scrollY * 0.12, 92) + "px");
-        const parallaxImage = document.querySelector<HTMLImageElement>(".intro-parallax img");
-        const parallaxBounds = parallaxImage?.parentElement?.getBoundingClientRect();
-        if (parallaxImage && parallaxBounds) {
-          const progress = Math.max(0, Math.min(1, (window.innerHeight - parallaxBounds.top) / (window.innerHeight + parallaxBounds.height)));
-          parallaxImage.style.setProperty("--parallax-x", ((progress - 0.5) * 64).toFixed(2) + "px");
-          parallaxImage.style.setProperty("--parallax-y", ((progress - 0.5) * -26).toFixed(2) + "px");
-          parallaxImage.style.setProperty("--parallax-scale", (1.12 - progress * 0.07).toFixed(3));
+
+        const bounds = parallaxImage?.parentElement?.getBoundingClientRect();
+        if (parallaxImage && bounds) {
+          const parallaxProgress = Math.max(
+            0,
+            Math.min(1, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)),
+          );
+          const maxShift = window.innerWidth <= 600 ? 42 : 88;
+          const horizontalOffset = (0.5 - parallaxProgress) * maxShift * 2;
+          parallaxImage.style.transform = `translate3d(${horizontalOffset.toFixed(2)}px, 0, 0) scale(1.08)`;
         }
+
         frame = 0;
       });
     };
@@ -150,10 +155,7 @@ function Index() {
       if (frame) window.cancelAnimationFrame(frame);
       root.style.removeProperty("--hero-shift");
       root.style.removeProperty("--scroll-progress");
-      const parallaxImage = document.querySelector<HTMLImageElement>(".intro-parallax img");
-      parallaxImage?.style.removeProperty("--parallax-x");
-      parallaxImage?.style.removeProperty("--parallax-y");
-      parallaxImage?.style.removeProperty("--parallax-scale");
+      parallaxImage?.style.removeProperty("transform");
     };
   }, []);
 
@@ -379,7 +381,6 @@ function Index() {
         <a className="floating-social floating-instagram" href="https://www.instagram.com/marcenaria_especializada/" target="_blank" rel="noreferrer" aria-label="Abrir Instagram da Ambientar"><InstagramMark /></a>
         <a className="floating-social floating-whatsapp" href={whatsapp("Olá! Vim pelo site da Ambientar e gostaria de um orçamento.")} target="_blank" rel="noreferrer" aria-label="Conversar com a Ambientar pelo WhatsApp"><WhatsAppMark /></a>
       </div>
-      <div className="mobile-action-bar"><div><span>Seu projeto começa aqui</span><strong>Orçamento gratuito</strong></div><a href={whatsapp("Olá! Quero solicitar um orçamento gratuito.")} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={17} /></a></div>
     </div>
   );
 }

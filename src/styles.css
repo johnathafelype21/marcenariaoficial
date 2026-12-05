@@ -107,7 +107,7 @@ img { display: block; max-width: 100%; }
 .underlined-link svg { transition: transform 220ms ease; }
 .underlined-link:hover svg { transform: translate(3px,-3px); }
 .intro-image-wrap { position: relative; height: clamp(300px,42vw,540px); margin-top: 72px; overflow: hidden; background: var(--linen); }
-.intro-image-wrap img { position: absolute; top: -9%; left: -5%; width: 110%; height: 118%; object-fit: cover; object-position: center 54%; transform: translate3d(var(--parallax-x,0px),var(--parallax-y,0px),0) scale(var(--parallax-scale,1.08)); transform-origin: center; will-change: transform; }
+.intro-image-wrap img { position: absolute; top: -12%; left: -15%; width: 130%; height: 124%; object-fit: cover; object-position: center 54%; transform: translate3d(0,0,0) scale(1.08); transform-origin: center; will-change: transform; }
 .intro-image-wrap::after { position: absolute; inset: 0; background: linear-gradient(0deg,rgba(22,21,18,.52),transparent 34%); content: ""; pointer-events: none; }
 .image-caption { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; color: #fff; font-size: 9px; letter-spacing: .08em; }
 .cabinet-gallery { margin-top: 54px; }
@@ -235,7 +235,6 @@ img { display: block; max-width: 100%; }
 .floating-social:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(21,31,25,.25); filter: saturate(1.12); }
 .floating-instagram { background: linear-gradient(145deg,#833ab4 0%,#c13584 38%,#e1306c 65%,#f77737 100%); }
 .floating-whatsapp { background: #25d366; }
-.mobile-action-bar { display: none; }
 
 .reveal { opacity: 1; transform: none; }
 .motion-ready .reveal { opacity: 0; transform: translate3d(0,24px,0); transition: opacity 720ms cubic-bezier(.2,.65,.3,1),transform 720ms cubic-bezier(.2,.65,.3,1); }
@@ -294,7 +293,6 @@ img { display: block; max-width: 100%; }
 }
 @media (max-width: 560px) {
   html { scroll-padding-top: 76px; }
-  body { padding-bottom: 70px; }
   .container { width: calc(100% - 40px); }
   .section-pad { padding-block: 68px; }
   .header-inner { width: calc(100% - 40px); }
@@ -327,7 +325,7 @@ img { display: block; max-width: 100%; }
   .hero-price-card > a { margin-top: 11px; padding-top: 10px; font-size: 8px; }
   .intro-heading h2, .section-heading h2, .offer-copy h2, .faq-intro h2 { font-size: clamp(35px,9vw,46px); }
   .intro-grid { gap: 24px; }
-  .intro-image-wrap img { width: 116%; left: -8%; }
+  .intro-image-wrap img { width: 140%; left: -20%; }
   .intro-text p, .offer-copy > p, .faq-intro > p { font-size: 12px; }
   .intro-image-wrap { height: 290px; margin-top: 32px; }
   .image-caption { padding: 13px 14px; font-size: 8px; }
@@ -376,14 +374,9 @@ img { display: block; max-width: 100%; }
   .footer-bottom { min-height: 76px; flex-wrap: wrap; justify-content: flex-start; gap: 5px 18px; padding-block: 16px; font-size: 8px; }
   .footer-bottom > span:nth-child(2) { display: none; }
   .footer-bottom a { margin-left: auto; }
-  .floating-social-stack { right: 16px; bottom: 88px; gap: 9px; }
+  .floating-social-stack { right: 16px; bottom: 24px; gap: 9px; }
   .floating-social { width: 46px; height: 46px; }
   .floating-social svg { width: 22px; height: 22px; }
-  .mobile-action-bar { position: fixed; z-index: 95; right: 0; bottom: 0; left: 0; display: flex; min-height: 70px; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(44,38,32,.1); background: rgba(249,248,245,.97); box-shadow: 0 -8px 25px rgba(35,29,24,.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-  .mobile-action-bar > div { display: flex; flex-direction: column; line-height: 1.4; }
-  .mobile-action-bar > div span { color: var(--muted); font-size: 8px; }
-  .mobile-action-bar > div strong { font-family: var(--font-display); font-size: 11px; font-weight: 650; }
-  .mobile-action-bar > a { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 9px; padding-inline: 15px; background: #25d366; color: #fff; font-size: 10px; font-weight: 700; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
