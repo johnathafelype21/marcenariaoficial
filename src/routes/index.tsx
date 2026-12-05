@@ -160,13 +160,19 @@ function Index() {
     };
 
     syncMotionPreference();
-    motionPreference?.addEventListener?.("change", syncMotionPreference);
-    motionPreference?.addListener?.(syncMotionPreference);
+    if (motionPreference?.addEventListener) {
+      motionPreference.addEventListener("change", syncMotionPreference);
+    } else {
+      motionPreference?.addListener?.(syncMotionPreference);
+    }
 
     return () => {
       stopObserver();
-      motionPreference?.removeEventListener?.("change", syncMotionPreference);
-      motionPreference?.removeListener?.(syncMotionPreference);
+      if (motionPreference?.removeEventListener) {
+        motionPreference.removeEventListener("change", syncMotionPreference);
+      } else {
+        motionPreference?.removeListener?.(syncMotionPreference);
+      }
       root.classList.remove("motion-ready", "motion-reduced");
     };
   }, []);
@@ -228,14 +234,20 @@ function Index() {
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-    motionPreference?.addEventListener?.("change", syncMotionPreference);
-    motionPreference?.addListener?.(syncMotionPreference);
+    if (motionPreference?.addEventListener) {
+      motionPreference.addEventListener("change", syncMotionPreference);
+    } else {
+      motionPreference?.addListener?.(syncMotionPreference);
+    }
 
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
-      motionPreference?.removeEventListener?.("change", syncMotionPreference);
-      motionPreference?.removeListener?.(syncMotionPreference);
+      if (motionPreference?.removeEventListener) {
+        motionPreference.removeEventListener("change", syncMotionPreference);
+      } else {
+        motionPreference?.removeListener?.(syncMotionPreference);
+      }
       if (frame) window.cancelAnimationFrame(frame);
       root.style.removeProperty("--hero-shift");
       root.style.removeProperty("--scroll-progress");
