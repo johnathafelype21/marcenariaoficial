@@ -196,26 +196,14 @@ function Index() {
           <div className="hero-shade" aria-hidden="true" />
           <div className="hero-content container">
             <div className="hero-copy">
-              <div className="eyebrow eyebrow-light"><span className="eyebrow-line" />MARCENARIA SOB MEDIDA · GOIÂNIA</div>
-              <h1>Seu espaço.<br />Sua essência.<br /><em>Feito para você.</em></h1>
-              <p className="hero-description">Móveis planejados que valorizam cada detalhe do seu lar. Design personalizado, fabricação sob medida e montagem especializada em Goiânia e região.</p>
+              <div className="eyebrow eyebrow-light"><span className="eyebrow-line" />MÓVEIS SOB MEDIDA</div>
+              <h1>Seu espaço.<br /><em>Do seu jeito.</em></h1>
+              <p className="hero-description">Móveis planejados sob medida, feitos para a sua rotina.</p>
               <div className="hero-actions">
                 <a className="button button-light" href={whatsapp("Olá! Quero conversar sobre um projeto de móveis planejados.")} target="_blank" rel="noreferrer">Solicitar orçamento grátis <ArrowUpRight size={18} /></a>
                 <a className="text-link text-link-light" href="#ambientes">Explorar ambientes <ArrowDown size={16} /></a>
               </div>
             </div>
-            <div className="hero-bottom">
-              <div className="hero-proof"><span className="proof-icon"><Sparkles size={17} /></span><span><strong>Detalhes que fazem diferença</strong><small>Projetos pensados para a sua rotina</small></span></div>
-              <a className="hero-scroll" href="#sobre"><span>ROLE PARA DESCOBRIR</span><ArrowDown size={15} /></a>
-              <div className="hero-location"><MapPin size={15} />GOIÂNIA — GO</div>
-            </div>
-          </div>
-          <div className="hero-price-card">
-            <span className="price-overline">SEU NOVO PROJETO COMEÇA AQUI</span>
-            <span className="price-label">Cozinhas planejadas a partir de</span>
-            <strong>R$ 9.990<span>,00</span></strong>
-            <span className="price-installments">em até 12x no cartão</span>
-            <a href={whatsapp("Olá! Gostaria de saber mais sobre cozinhas planejadas a partir de R$ 9.990.")} target="_blank" rel="noreferrer">Conhecer condições <ArrowUpRight size={15} /></a>
           </div>
         </section>
 
