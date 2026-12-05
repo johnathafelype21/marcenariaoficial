@@ -990,8 +990,8 @@ function Index() {
 
                 <div className="quote-form-footer">
                   <p>
-                    <ShieldCheck size={16} /> Seus dados serão usados apenas para retornar sobre
-                    este orçamento.
+                    <ShieldCheck size={16} /> Ao enviar, suas informações serão encaminhadas à
+                    equipe da Ambientar pelo WhatsApp.
                   </p>
                   <button className="button button-dark quote-submit" type="submit">
                     Enviar solicitação <ArrowUpRight size={18} />
