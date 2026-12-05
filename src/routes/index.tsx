@@ -476,8 +476,6 @@ function Index() {
           <a
             className="header-cta"
             href="#orcamento"
-            target="_blank"
-            rel="noreferrer"
           >
             <span>Orçamento grátis</span>
             <ArrowUpRight size={16} />
@@ -502,8 +500,6 @@ function Index() {
           <a
             className="mobile-nav-cta"
             href="#orcamento"
-            target="_blank"
-            rel="noreferrer"
             onClick={closeMenu}
           >
             Solicitar orçamento <ArrowUpRight size={17} />
@@ -539,8 +535,6 @@ function Index() {
                 <a
                   className="button button-light"
                   href="#orcamento"
-                  target="_blank"
-                  rel="noreferrer"
                 >
                   Solicitar orçamento grátis <ArrowUpRight size={18} />
                 </a>
