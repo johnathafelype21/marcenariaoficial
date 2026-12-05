@@ -428,7 +428,10 @@ function Index() {
       "E-mail: " + (quoteForm.email || "Não informado"),
       "",
       "SOBRE O PROJETO",
-      "Ambiente: " + (quoteForm.projectType === "Outro" ? quoteForm.otherProject : quoteForm.projectType),
+      "Ambiente: " +
+        (quoteForm.projectType === "Outro"
+          ? quoteForm.otherProject
+          : quoteForm.projectType),
       "Tipo de imóvel: " + quoteForm.propertyType,
       "Situação do imóvel: " + quoteForm.projectStage,
       "Cidade: " + quoteForm.city,
@@ -801,7 +804,10 @@ function Index() {
                   <div className="quote-project-grid">
                     {projectTypes.map((type, index) => (
                       <label
-                        className={"quote-project-option" + (quoteForm.projectType === type ? " is-selected" : "")}
+                        className={
+                          "quote-project-option" +
+                          (quoteForm.projectType === type ? " is-selected" : "")
+                        }
                         key={type}
                       >
                         <input
@@ -864,7 +870,9 @@ function Index() {
 
                 <fieldset className="quote-fieldset">
                   <legend><span>02</span> Onde e quando?</legend>
-                  <p className="quote-field-hint">Esses detalhes ajudam a entender o atendimento e o planejamento.</p>
+                  <p className="quote-field-hint">
+                    Esses detalhes ajudam a entender o atendimento e o planejamento.
+                  </p>
                   <div className="quote-form-grid">
                     <label className="quote-field">
                       <span>Cidade</span>
@@ -929,7 +937,10 @@ function Index() {
                         rows={4}
                         value={quoteForm.details}
                         onChange={(event) => updateQuote("details", event.target.value)}
-                        placeholder="O que você gostaria de guardar, organizar ou transformar? Tem alguma preferência de cor, acabamento ou estilo?"
+                        placeholder={
+                          "O que você gostaria de guardar, organizar ou transformar? " +
+                          "Tem alguma preferência de cor, acabamento ou estilo?"
+                        }
                       />
                     </label>
                   </div>
@@ -937,7 +948,9 @@ function Index() {
 
                 <fieldset className="quote-fieldset">
                   <legend><span>03</span> Como podemos falar com você?</legend>
-                  <p className="quote-field-hint">Preencha seus dados para a equipe retornar sobre o orçamento.</p>
+                  <p className="quote-field-hint">
+                    Preencha seus dados para a equipe retornar sobre o orçamento.
+                  </p>
                   <div className="quote-form-grid">
                     <label className="quote-field">
                       <span>Seu nome</span>
@@ -976,7 +989,10 @@ function Index() {
                 </fieldset>
 
                 <div className="quote-form-footer">
-                  <p><ShieldCheck size={16} /> Seus dados serão usados apenas para retornar sobre este orçamento.</p>
+                  <p>
+                    <ShieldCheck size={16} /> Seus dados serão usados apenas para retornar sobre
+                    este orçamento.
+                  </p>
                   <button className="button button-dark quote-submit" type="submit">
                     Enviar solicitação <ArrowUpRight size={18} />
                   </button>
