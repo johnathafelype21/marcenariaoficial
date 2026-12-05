@@ -179,7 +179,7 @@ img { display: block; max-width: 100%; }
 .faq-answer-inner { min-height: 0; overflow: hidden; }
 .faq-answer-inner p { max-width: 590px; margin: 0; padding: 0 38px 22px 48px; color: #706b64; font-size: 11px; line-height: 1.9; }
 
-.contact-section { padding-top: 0; background: var(--paper); }
+.contact-section { padding-top: 0; padding-bottom: 0; background: var(--paper); }
 .contact-panel { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 80px; overflow: hidden; padding: 70px 76px; background: #302b26; color: #fff; }
 .contact-decoration { position: absolute; top: -160px; right: 170px; width: 440px; height: 440px; pointer-events: none; }
 .contact-decoration span { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; }
@@ -324,7 +324,7 @@ img { display: block; max-width: 100%; }
   .faq-question { min-height: 68px; grid-template-columns: 25px 1fr 20px; gap: 8px; }
   .faq-question > span:nth-child(2) { font-size: 12px; }
   .faq-answer-inner p { padding: 0 22px 18px 33px; font-size: 10px; }
-  .contact-section { padding-top: 0; padding-bottom: 50px; }
+  .contact-section { padding-top: 0; padding-bottom: 0; }
   .contact-panel { width: 100%; gap: 32px; padding: 46px 22px; }
   .contact-content h2 { font-size: clamp(34px,9vw,44px); }
   .contact-content > p { font-size: 11px; }
