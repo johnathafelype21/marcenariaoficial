@@ -1351,3 +1351,46 @@ body {
     letter-spacing: 1px;
   }
 }
+
+
+/* Acabamento final: assinatura e microtextos da apresentação */
+.brand-intro-wordmark span {
+  font-size: 10px;
+  letter-spacing: .28em;
+}
+
+.brand-intro-content > p {
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+
+.brand-intro-skip {
+  font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  .brand-intro-wordmark span {
+    font-size: 9px;
+    letter-spacing: .22em;
+  }
+
+  .brand-intro-content > p {
+    font-size: 9px;
+    letter-spacing: .12em;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-footer .brand-copy small {
+    font-size: 7.5px;
+    letter-spacing: .9px;
+  }
+}
+
+@media (max-height: 620px) and (orientation: landscape) {
+  .brand-intro-mark {
+    width: 82px;
+    height: 82px;
+    margin-bottom: 12px;
+  }
+}
