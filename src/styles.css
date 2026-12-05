@@ -152,8 +152,19 @@ img { display: block; max-width: 100%; }
 .process-card-top > span { font-family: var(--font-display); font-size: 12px; letter-spacing: .08em; }
 .process-card h3 { margin: 35px 0 10px; font-family: var(--font-display); font-size: 16px; font-weight: 550; letter-spacing: -.035em; }
 .process-card p { margin: 0; color: rgba(255,255,255,.6); font-size: 10px; line-height: 1.85; }
-.process-line { position: absolute; right: 22px; bottom: 0; left: 0; height: 2px; transform: scaleX(.22); transform-origin: left; background: #c7a88e; transition: transform 500ms ease; }
-.process-card:hover .process-line { transform: scaleX(1); }
+.process-line { position: absolute; right: 22px; bottom: 0; left: 0; height: 2px; transform: scaleX(.22); transform-origin: left center; background: #c7a88e; opacity: .7; }
+.process-card { min-width: 0; }
+.process-card-top > svg { transform-origin: center; }
+.motion-ready .process-card .process-line { transform: scaleX(0); opacity: .45; transition: transform 850ms cubic-bezier(.2,.72,.25,1), opacity 500ms ease; transition-delay: 120ms; }
+.motion-ready .process-card.is-visible .process-line { transform: scaleX(1); opacity: 1; }
+.motion-ready .process-card .process-card-top > svg { opacity: .72; transform: translateY(5px) rotate(-5deg); transition: opacity 520ms ease, transform 650ms cubic-bezier(.2,.72,.25,1); }
+.motion-ready .process-card.is-visible .process-card-top > svg { opacity: 1; transform: translateY(0) rotate(0); }
+.motion-ready .process-card:nth-child(2) .process-line { transition-delay: 170ms; }
+.motion-ready .process-card:nth-child(3) .process-line { transition-delay: 220ms; }
+.motion-ready .process-card:nth-child(4) .process-line { transition-delay: 270ms; }
+.motion-ready .process-card:nth-child(5) .process-line { transition-delay: 320ms; }
+.motion-reduced .process-card .process-line { transform: scaleX(1); opacity: 1; transition: none; }
+.motion-reduced .process-card .process-card-top > svg { opacity: 1; transform: none; transition: none; }
 .process-note { display: flex; align-items: center; gap: 10px; margin-top: 27px; color: rgba(255,255,255,.7); font-size: 10px; }
 .process-note svg { color: #c7a88e; }
 
