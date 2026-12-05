@@ -60,8 +60,17 @@ async function auditViewport(browser, name, width, height) {
     };
   });
 
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await page.waitForTimeout(900);
+  await page.evaluate(async () => {
+    document.documentElement.style.scrollBehavior = "auto";
+    const step = Math.max(240, Math.round(window.innerHeight * 0.7));
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    for (let top = 0; top <= maxScroll; top += step) {
+      window.scrollTo(0, top);
+      await new Promise((resolve) => setTimeout(resolve, 65));
+    }
+    window.scrollTo(0, maxScroll);
+    await new Promise((resolve) => setTimeout(resolve, 120));
+  });
   const reveals = await page.evaluate(() => ({
     total: document.querySelectorAll(".reveal").length,
     visible: document.querySelectorAll(".reveal.is-visible").length,
