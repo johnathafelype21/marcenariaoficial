@@ -148,13 +148,7 @@ const faqs = [
 
 function WhatsAppMark() {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      width="25"
-      height="25"
-      aria-hidden="true"
-      fill="none"
-    >
+    <svg viewBox="0 0 32 32" width="25" height="25" aria-hidden="true" fill="none">
       <path
         d="M16 3.1A12.8 12.8 0 0 0 4.9 22.3L3.4 28.7l6.5-1.7A12.8 12.8 0 1 0 16 3.1Z"
         stroke="currentColor"
@@ -171,22 +165,8 @@ function WhatsAppMark() {
 
 function InstagramMark() {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      width="24"
-      height="24"
-      aria-hidden="true"
-      fill="none"
-    >
-      <rect
-        x="3"
-        y="3"
-        width="18"
-        height="18"
-        rx="5"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      />
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none">
+      <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.8" />
       <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
       <circle cx="17.5" cy="6.7" r="1.1" fill="currentColor" />
     </svg>
@@ -207,12 +187,8 @@ function Index() {
 
   useEffect(() => {
     const root = document.documentElement;
-    const elements = Array.from(
-      document.querySelectorAll<HTMLElement>(".reveal"),
-    );
-    const motionPreference = window.matchMedia?.(
-      "(prefers-reduced-motion: reduce)",
-    );
+    const elements = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
+    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     let observer: IntersectionObserver | null = null;
 
     const revealEverything = () => {
@@ -250,8 +226,7 @@ function Index() {
       );
 
       elements.forEach((element) => {
-        const isAlreadyInView =
-          element.getBoundingClientRect().top < window.innerHeight * 0.92;
+        const isAlreadyInView = element.getBoundingClientRect().top < window.innerHeight * 0.92;
         if (isAlreadyInView) {
           element.classList.add("is-visible");
         } else {
@@ -296,12 +271,8 @@ function Index() {
 
   useEffect(() => {
     const root = document.documentElement;
-    const motionPreference = window.matchMedia?.(
-      "(prefers-reduced-motion: reduce)",
-    );
-    const parallaxImage = document.querySelector<HTMLImageElement>(
-      ".intro-parallax img",
-    );
+    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const parallaxImage = document.querySelector<HTMLImageElement>(".intro-parallax img");
     let frame = 0;
     let reducedMotion = motionPreference?.matches ?? false;
 
@@ -317,39 +288,23 @@ function Index() {
       if (reducedMotion || frame) return;
 
       frame = window.requestAnimationFrame(() => {
-        const maxScroll =
-          document.documentElement.scrollHeight - window.innerHeight;
-        const scrollProgress =
-          maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollProgress = maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0;
         root.style.setProperty("--scroll-progress", String(scrollProgress));
-        root.style.setProperty(
-          "--hero-shift",
-          `${Math.min(window.scrollY * 0.12, 92)}px`,
-        );
+        root.style.setProperty("--hero-shift", `${Math.min(window.scrollY * 0.12, 92)}px`);
 
         const bounds = parallaxImage?.parentElement?.getBoundingClientRect();
         if (bounds) {
           const sectionProgress = Math.max(
             0,
-            Math.min(
-              1,
-              (window.innerHeight - bounds.top) /
-                (window.innerHeight + bounds.height),
-            ),
+            Math.min(1, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)),
           );
-          const maxShift =
-            window.innerWidth <= 600 ? 42 : window.innerWidth <= 900 ? 64 : 88;
+          const maxShift = window.innerWidth <= 600 ? 42 : window.innerWidth <= 900 ? 64 : 88;
           const horizontalOffset = (0.5 - sectionProgress) * maxShift * 2;
           const verticalOffset = (0.5 - sectionProgress) * -20;
 
-          root.style.setProperty(
-            "--intro-parallax-x",
-            `${horizontalOffset.toFixed(2)}px`,
-          );
-          root.style.setProperty(
-            "--intro-parallax-y",
-            `${verticalOffset.toFixed(2)}px`,
-          );
+          root.style.setProperty("--intro-parallax-x", `${horizontalOffset.toFixed(2)}px`);
+          root.style.setProperty("--intro-parallax-y", `${verticalOffset.toFixed(2)}px`);
           root.style.setProperty("--intro-parallax-scale", "1.08");
         }
 
@@ -441,10 +396,7 @@ function Index() {
             {menuOpen ? <X size={23} /> : <Menu size={23} />}
           </button>
         </div>
-        <nav
-          className={"mobile-nav" + (menuOpen ? " is-open" : "")}
-          aria-label="Navegação mobile"
-        >
+        <nav className={"mobile-nav" + (menuOpen ? " is-open" : "")} aria-label="Navegação mobile">
           {navigation.map((item) => (
             <a key={item.href} href={item.href} onClick={closeMenu}>
               {item.label}
@@ -490,9 +442,7 @@ function Index() {
               <div className="hero-actions">
                 <a
                   className="button button-light"
-                  href={whatsapp(
-                    "Olá! Quero conversar sobre um projeto de móveis planejados.",
-                  )}
+                  href={whatsapp("Olá! Quero conversar sobre um projeto de móveis planejados.")}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -520,14 +470,13 @@ function Index() {
             </div>
             <div className="intro-text reveal reveal-delay-1">
               <p>
-                Armários, gavetas, painéis, nichos e bancadas podem transformar
-                cada centímetro da casa em espaço útil. É a marcenaria que se
-                adapta ao imóvel — nunca o contrário.
+                Armários, gavetas, painéis, nichos e bancadas podem transformar cada centímetro da
+                casa em espaço útil. É a marcenaria que se adapta ao imóvel — nunca o contrário.
               </p>
               <p>
-                Na Ambientar, os móveis são planejados de acordo com as medidas,
-                a rotina e o estilo de cada cliente, com atenção à distribuição
-                interna, aos acabamentos e à integração com o ambiente.
+                Na Ambientar, os móveis são planejados de acordo com as medidas, a rotina e o estilo
+                de cada cliente, com atenção à distribuição interna, aos acabamentos e à integração
+                com o ambiente.
               </p>
               <a className="underlined-link" href="#processo">
                 Conheça nosso processo <ArrowUpRight size={17} />
@@ -558,8 +507,8 @@ function Index() {
                 </h3>
               </div>
               <p>
-                Referências visuais de cozinhas, closets e gabinetes com
-                armários e soluções de armazenamento sob medida.
+                Referências visuais de cozinhas, closets e gabinetes com armários e soluções de
+                armazenamento sob medida.
               </p>
             </div>
             <div className="cabinet-gallery-grid">
@@ -647,8 +596,8 @@ function Index() {
                 </h2>
               </div>
               <p>
-                Soluções sob medida para diferentes momentos da sua casa.
-                Descubra o que podemos criar juntos.
+                Soluções sob medida para diferentes momentos da sua casa. Descubra o que podemos
+                criar juntos.
               </p>
             </div>
             <div className="services-grid">
@@ -664,12 +613,7 @@ function Index() {
                     rel="noreferrer"
                     aria-label={"Solicitar orçamento: " + service.title}
                   >
-                    <img
-                      src={service.image}
-                      alt={service.alt}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <img src={service.image} alt={service.alt} loading="lazy" decoding="async" />
                     <span className="service-image-arrow">
                       <ArrowUpRight size={20} />
                     </span>
@@ -709,8 +653,8 @@ function Index() {
                 </h2>
               </div>
               <p>
-                Você acompanha cada etapa com clareza para transformar sua ideia
-                em um ambiente planejado para viver.
+                Você acompanha cada etapa com clareza para transformar sua ideia em um ambiente
+                planejado para viver.
               </p>
             </div>
             <div className="process-grid">
@@ -718,9 +662,7 @@ function Index() {
                 const StepIcon = step.icon;
                 return (
                   <article
-                    className={
-                      "process-card reveal reveal-delay-" + (index % 3)
-                    }
+                    className={"process-card reveal reveal-delay-" + (index % 3)}
                     key={step.number}
                   >
                     <div className="process-card-top">
@@ -736,9 +678,7 @@ function Index() {
             </div>
             <div className="process-note reveal">
               <Check size={17} />
-              <span>
-                Planejamento personalizado, do início à instalação final.
-              </span>
+              <span>Planejamento personalizado, do início à instalação final.</span>
             </div>
           </div>
         </section>
@@ -756,8 +696,8 @@ function Index() {
                 <em>Mais perto da realidade.</em>
               </h2>
               <p>
-                Um projeto de cozinha sob medida começa entendendo seu espaço,
-                seus hábitos e o que realmente importa na sua rotina.
+                Um projeto de cozinha sob medida começa entendendo seu espaço, seus hábitos e o que
+                realmente importa na sua rotina.
               </p>
               <ul className="offer-points">
                 <li>
@@ -803,9 +743,7 @@ function Index() {
                 </strong>
                 <small>em até 12x no cartão de crédito</small>
                 <div className="offer-price-rule" />
-                <span className="offer-price-foot">
-                  ORÇAMENTO GRATUITO VIA WHATSAPP
-                </span>
+                <span className="offer-price-foot">ORÇAMENTO GRATUITO VIA WHATSAPP</span>
               </div>
             </div>
           </div>
@@ -824,14 +762,12 @@ function Index() {
                 <em>vale saber.</em>
               </h2>
               <p>
-                Reunimos algumas respostas para ajudar você a dar o primeiro
-                passo com mais tranquilidade.
+                Reunimos algumas respostas para ajudar você a dar o primeiro passo com mais
+                tranquilidade.
               </p>
               <a
                 className="underlined-link"
-                href={whatsapp(
-                  "Olá! Tenho uma dúvida sobre móveis planejados.",
-                )}
+                href={whatsapp("Olá! Tenho uma dúvida sobre móveis planejados.")}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -842,10 +778,7 @@ function Index() {
               {faqs.map((faq, index) => {
                 const open = activeFaq === index;
                 return (
-                  <div
-                    className={"faq-item" + (open ? " is-open" : "")}
-                    key={faq.question}
-                  >
+                  <div className={"faq-item" + (open ? " is-open" : "")} key={faq.question}>
                     <button
                       className="faq-question"
                       type="button"
@@ -857,11 +790,7 @@ function Index() {
                       <span>{faq.question}</span>
                       <ChevronDown size={19} />
                     </button>
-                    <div
-                      className="faq-panel"
-                      id={"faq-answer-" + index}
-                      aria-hidden={!open}
-                    >
+                    <div className="faq-panel" id={"faq-answer-" + index} aria-hidden={!open}>
                       <div className="faq-answer-inner">
                         <p>{faq.answer}</p>
                       </div>
@@ -891,8 +820,8 @@ function Index() {
                 <em>no seu próximo ambiente?</em>
               </h2>
               <p>
-                Conte sua ideia para a gente. O primeiro orçamento é gratuito e
-                pode ser iniciado diretamente pelo WhatsApp.
+                Conte sua ideia para a gente. O primeiro orçamento é gratuito e pode ser iniciado
+                diretamente pelo WhatsApp.
               </p>
               <a
                 className="button button-light"
@@ -950,10 +879,7 @@ function Index() {
                 <small>MÓVEIS SOB MEDIDA</small>
               </span>
             </a>
-            <p>
-              Móveis planejados que respeitam o seu espaço e valorizam a sua
-              maneira de viver.
-            </p>
+            <p>Móveis planejados que respeitam o seu espaço e valorizam a sua maneira de viver.</p>
           </div>
           <div className="footer-column">
             <span className="footer-label">NAVEGUE</span>
@@ -985,9 +911,7 @@ function Index() {
             >
               Iniciar conversa <MoveUpRight size={18} />
             </a>
-            <span className="footer-availability">
-              Orçamento inicial gratuito
-            </span>
+            <span className="footer-availability">Orçamento inicial gratuito</span>
           </div>
         </div>
         <div className="container footer-bottom">
@@ -997,10 +921,7 @@ function Index() {
         </div>
       </footer>
 
-      <div
-        className="floating-social-stack"
-        aria-label="Redes sociais da Ambientar"
-      >
+      <div className="floating-social-stack" aria-label="Redes sociais da Ambientar">
         <a
           className="floating-social floating-instagram"
           href="https://www.instagram.com/marcenaria_especializada/"
@@ -1012,9 +933,7 @@ function Index() {
         </a>
         <a
           className="floating-social floating-whatsapp"
-          href={whatsapp(
-            "Olá! Vim pelo site da Ambientar e gostaria de um orçamento.",
-          )}
+          href={whatsapp("Olá! Vim pelo site da Ambientar e gostaria de um orçamento.")}
           target="_blank"
           rel="noreferrer"
           aria-label="Conversar com a Ambientar pelo WhatsApp"
