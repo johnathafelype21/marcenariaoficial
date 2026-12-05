@@ -83,31 +83,36 @@ const introGallerySlides = [
   {
     number: "01 / 05",
     caption: "Marcenaria planejada integrada ao ambiente.",
-    image: "https://images.unsplash.com/photo-1755288556391-c4911fa13627?auto=format&fit=crop&w=2200&q=88",
+    image:
+      "https://images.unsplash.com/photo-1755288556391-c4911fa13627?auto=format&fit=crop&w=2200&q=88",
     alt: "Sala de estar com painel de madeira e mobiliário planejado integrado ao ambiente",
   },
   {
     number: "02 / 05",
     caption: "Cozinha planejada com madeira natural e linhas contemporâneas.",
-    image: "https://images.unsplash.com/photo-1771371282665-545256b20dca?auto=format&fit=crop&w=2200&q=88",
+    image:
+      "https://images.unsplash.com/photo-1771371282665-545256b20dca?auto=format&fit=crop&w=2200&q=88",
     alt: "Cozinha contemporânea com armários de madeira, bancada clara e ampla iluminação natural",
   },
   {
     number: "03 / 05",
     caption: "Closet sob medida com organização e iluminação integrada.",
-    image: "https://images.unsplash.com/photo-1752407828514-660d6945d392?auto=format&fit=crop&w=2200&q=88",
+    image:
+      "https://images.unsplash.com/photo-1752407828514-660d6945d392?auto=format&fit=crop&w=2200&q=88",
     alt: "Closet de madeira com armários planejados, prateleiras e iluminação suave",
   },
   {
     number: "04 / 05",
     caption: "Gabinete de banheiro com acabamento amadeirado.",
-    image: "https://images.unsplash.com/photo-1763485956235-0f9a1217f58c?auto=format&fit=crop&w=2200&q=88",
+    image:
+      "https://images.unsplash.com/photo-1763485956235-0f9a1217f58c?auto=format&fit=crop&w=2200&q=88",
     alt: "Banheiro contemporâneo com gabinete suspenso de madeira e bancada em pedra",
   },
   {
     number: "05 / 05",
     caption: "Home office com bancada e nichos desenhados sob medida.",
-    image: "https://images.unsplash.com/photo-1772475385529-92037713a057?auto=format&fit=crop&w=2200&q=88",
+    image:
+      "https://images.unsplash.com/photo-1772475385529-92037713a057?auto=format&fit=crop&w=2200&q=88",
     alt: "Escritório residencial com bancada de madeira e estantes planejadas iluminadas",
   },
 ];
@@ -496,7 +501,10 @@ function Index() {
               </a>
             </div>
           </div>
-          <div className="container intro-gallery-scroll" aria-label="Galeria de ambientes planejados">
+          <div
+            className="container intro-gallery-scroll"
+            aria-label="Galeria de ambientes planejados"
+          >
             <div className="intro-gallery-sticky">
               <div className="intro-gallery-viewport">
                 <div className="intro-gallery-track">
