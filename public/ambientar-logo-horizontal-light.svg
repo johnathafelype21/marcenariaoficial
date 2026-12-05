@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 128" fill="none">
-  <g transform="translate(20 26) scale(1.18)">
-    <path d="M12 53 31.5 10 52 53" stroke="#F4F0E8" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/>
-    <path d="M20.5 36.5H43.5" stroke="#F4F0E8" stroke-width="2.6" stroke-linecap="square"/>
-    <path d="M31.5 36.5V53M8 53H18M46 53H56" stroke="#C9A98F" stroke-width="2" stroke-linecap="square"/>
-  </g>
-  <text x="122" y="77" fill="#F4F0E8" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="54" font-weight="600" letter-spacing="-3.2">ambientar</text>
-  <text x="126" y="101" fill="#C9A98F" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="4.2">MÓVEIS SOB MEDIDA</text>
-</svg>

@@ -87,9 +87,9 @@ img { display: block; max-width: 100%; }
 .underlined-link { display: inline-flex; align-items: center; gap: 15px; margin-top: 15px; padding-bottom: 7px; border-bottom: 1px solid var(--wood); color: var(--wood); font-size: 11px; font-weight: 700; }
 .underlined-link svg { transition: transform 220ms ease; }
 .underlined-link:hover svg { transform: translate(3px,-3px); }
-.intro-gallery-scroll { position: relative; height: 500svh; margin-top: 72px; }
-.intro-gallery-sticky { position: sticky; top: 0; display: flex; height: 100svh; align-items: center; overflow: hidden; }
-.intro-gallery-viewport { position: relative; width: 100%; height: clamp(320px,68svh,680px); overflow: hidden; background: var(--linen); }
+.intro-gallery-scroll { position: relative; height: 500vh; height: 500svh; margin-top: 72px; }
+.intro-gallery-sticky { position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; align-items: center; overflow: hidden; }
+.intro-gallery-viewport { position: relative; width: 100%; height: clamp(320px,68vh,680px); height: clamp(320px,68svh,680px); overflow: hidden; background: var(--linen); }
 .intro-gallery-track { display: flex; width: 500%; height: 100%; transform: translate3d(var(--gallery-offset,0%),0,0); will-change: transform; }
 .intro-gallery-slide { position: relative; flex: 0 0 20%; height: 100%; min-width: 0; margin: 0; overflow: hidden; background: var(--linen); }
 .intro-gallery-slide img { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; object-position: center; transform: translate3d(var(--gallery-parallax,0px),0,0) scale(1.06); will-change: transform; }
@@ -319,7 +319,7 @@ img { display: block; max-width: 100%; }
   .intro-grid { gap: 24px; }
   .intro-text p, .offer-copy > p, .faq-intro > p { font-size: 12px; }
   .intro-gallery-scroll { margin-top: 32px; }
-  .intro-gallery-viewport { height: min(66svh,560px); }
+  .intro-gallery-viewport { height: min(66vh,560px); height: min(66svh,560px); }
   .image-caption { padding: 13px 14px; font-size: 8px; }
   .cabinet-gallery { margin-top: 36px; }
   .cabinet-gallery-heading { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 16px; }
@@ -396,6 +396,8 @@ img { display: block; max-width: 100%; }
   .intro-gallery-viewport { height: auto; overflow: visible; }
   .intro-gallery-track { display: grid; width: 100%; gap: 16px; transform: none; }
   .intro-gallery-slide { min-height: 260px; aspect-ratio: 16 / 9; }
+  .process-card .process-line { transform: scaleX(1); opacity: 1; transition: none; }
+  .process-card .process-card-top > svg { opacity: 1; transform: none; transition: none; }
 
   .site-header,
   .desktop-nav a,

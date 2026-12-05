@@ -262,13 +262,33 @@ function BrandPresentation() {
   }, [visible]);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    const leaveTimer = window.setTimeout(() => setLeaving(true), reducedMotion ? 180 : 2450);
-    const removeTimer = window.setTimeout(() => setVisible(false), reducedMotion ? 650 : 3300);
+    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    let leaveTimer = 0;
+    let removeTimer = 0;
+
+    const scheduleExit = () => {
+      window.clearTimeout(leaveTimer);
+      window.clearTimeout(removeTimer);
+      const reducedMotion = motionPreference?.matches ?? false;
+      leaveTimer = window.setTimeout(() => setLeaving(true), reducedMotion ? 180 : 2450);
+      removeTimer = window.setTimeout(() => setVisible(false), reducedMotion ? 650 : 3300);
+    };
+
+    scheduleExit();
+    if (motionPreference?.addEventListener) {
+      motionPreference.addEventListener("change", scheduleExit);
+    } else {
+      motionPreference?.addListener?.(scheduleExit);
+    }
 
     return () => {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(removeTimer);
+      if (motionPreference?.removeEventListener) {
+        motionPreference.removeEventListener("change", scheduleExit);
+      } else {
+        motionPreference?.removeListener?.(scheduleExit);
+      }
     };
   }, []);
 
@@ -427,6 +447,8 @@ function Index() {
     let reducedMotion = motionPreference?.matches ?? false;
 
     const clearGalleryMotion = () => {
+      root.style.setProperty("--scroll-progress", "0");
+      root.style.setProperty("--hero-shift", "0px");
       root.style.setProperty("--gallery-progress", "0");
       root.style.setProperty("--gallery-offset", "0%");
       root.style.setProperty("--gallery-parallax", "0px");
@@ -436,10 +458,15 @@ function Index() {
       if (reducedMotion || frame || !gallery) return;
 
       frame = window.requestAnimationFrame(() => {
+        const pageScrollDistance = document.documentElement.scrollHeight - window.innerHeight;
+        const pageProgress =
+          pageScrollDistance > 0 ? Math.min(window.scrollY / pageScrollDistance, 1) : 0;
         const scrollDistance = Math.max(gallery.offsetHeight - window.innerHeight, 1);
         const bounds = gallery.getBoundingClientRect();
         const progress = Math.max(0, Math.min(1, -bounds.top / scrollDistance));
 
+        root.style.setProperty("--scroll-progress", pageProgress.toFixed(4));
+        root.style.setProperty("--hero-shift", `${Math.min(window.scrollY * 0.12, 92)}px`);
         root.style.setProperty("--gallery-progress", progress.toFixed(4));
         root.style.setProperty("--gallery-offset", `${(-progress * 80).toFixed(4)}%`);
         root.style.setProperty("--gallery-parallax", `${((0.5 - progress) * 56).toFixed(2)}px`);
