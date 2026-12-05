@@ -768,3 +768,586 @@ img { display: block; max-width: 100%; }
   .brand-intro-wordmark span { letter-spacing: .22em; }
   .brand-intro-content > p { font-size: 6px; letter-spacing: .12em; }
 }
+
+
+/* Revisão global de legibilidade — desktop e mobile */
+body {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.desktop-nav a {
+  font-size: 14px;
+}
+
+.header-cta {
+  font-size: 13px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: .14em;
+}
+
+.hero-description {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.button {
+  font-size: 14px;
+}
+
+.text-link,
+.underlined-link {
+  font-size: 13px;
+}
+
+.intro-text p,
+.offer-copy > p,
+.faq-intro > p {
+  font-size: 15px;
+}
+
+.image-caption {
+  font-size: 12px;
+}
+
+.cabinet-gallery-heading > p,
+.section-heading > p {
+  font-size: 14px;
+}
+
+.gallery-card figcaption span {
+  font-size: 10px;
+}
+
+.gallery-card figcaption strong {
+  font-size: 18px;
+}
+
+.value-item strong {
+  font-size: 15px;
+}
+
+.value-item p {
+  font-size: 14px;
+}
+
+.service-meta {
+  font-size: 10px;
+}
+
+.service-card h3 {
+  font-size: 21px;
+}
+
+.service-card > p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.service-link {
+  font-size: 13px;
+}
+
+.process-card-top > span {
+  font-size: 14px;
+}
+
+.process-card h3 {
+  font-size: 19px;
+}
+
+.process-card p,
+.process-note {
+  font-size: 14px;
+}
+
+.offer-points li {
+  font-size: 14px;
+}
+
+.offer-price > span:first-child {
+  font-size: 10px;
+}
+
+.offer-price > small {
+  font-size: 11px;
+}
+
+.offer-price .offer-price-foot {
+  font-size: 9px;
+}
+
+.faq-number {
+  font-size: 11px;
+}
+
+.faq-question > span:nth-child(2) {
+  font-size: 17px;
+}
+
+.faq-answer-inner p {
+  font-size: 14px;
+}
+
+.contact-content > p {
+  font-size: 15px;
+}
+
+.contact-side-item > span {
+  font-size: 10px;
+}
+
+.contact-side-item > strong,
+.contact-side-item > a {
+  font-size: 16px;
+}
+
+.contact-side-item > small {
+  font-size: 12px;
+}
+
+.footer-brand-block > p {
+  font-size: 13px;
+}
+
+.footer-label {
+  font-size: 10px;
+}
+
+.footer-column a,
+.footer-column > span:not(.footer-label) {
+  font-size: 13px;
+}
+
+.footer-cta {
+  font-size: 18px;
+}
+
+.footer-availability {
+  font-size: 12px;
+}
+
+.footer-bottom {
+  font-size: 12px;
+}
+
+/* Formulário de orçamento */
+.quote-intro > p {
+  font-size: 15px;
+}
+
+.quote-benefit > span {
+  font-size: 10px;
+}
+
+.quote-benefit strong {
+  font-size: 15px;
+}
+
+.quote-benefit small {
+  font-size: 13px;
+}
+
+.quote-assurance p {
+  font-size: 13px;
+}
+
+.quote-assurance strong {
+  font-size: 14px;
+}
+
+.quote-overline {
+  font-size: 10px;
+}
+
+.quote-card-index {
+  font-size: 11px;
+}
+
+.quote-fieldset legend {
+  font-size: 16px;
+}
+
+.quote-fieldset legend > span {
+  font-size: 10px;
+}
+
+.quote-field-hint {
+  font-size: 13px;
+}
+
+.quote-project-number {
+  font-size: 10px;
+}
+
+.quote-project-name {
+  font-size: 13px;
+}
+
+.quote-field > span {
+  font-size: 13px;
+}
+
+.quote-field > span small {
+  font-size: 11px;
+}
+
+.quote-field input,
+.quote-field select,
+.quote-field textarea {
+  font-size: 14px;
+}
+
+.quote-form-footer > p {
+  font-size: 12px;
+}
+
+.quote-submit {
+  font-size: 14px;
+}
+
+/* Monograma mais presente e assinatura compacta no rodapé */
+.brand-mark {
+  width: 46px;
+  height: 46px;
+}
+
+.brand-footer {
+  gap: 7px;
+}
+
+.brand-footer .brand-mark {
+  width: 48px;
+  height: 48px;
+}
+
+.brand-footer .brand-copy strong {
+  font-size: 24px;
+  letter-spacing: -1.25px;
+}
+
+.brand-footer .brand-copy small {
+  margin-top: 4px;
+  font-size: 8px;
+  letter-spacing: 1.35px;
+}
+
+.brand-intro-mark {
+  width: 128px;
+  height: 128px;
+  margin-bottom: 18px;
+}
+
+.brand-mark-intro {
+  width: 100%;
+  height: 100%;
+}
+
+.brand-intro-wordmark strong {
+  font-size: clamp(46px, 6.4vw, 62px);
+}
+
+/* Ajustes de legibilidade para tablets e celulares */
+@media (max-width: 1100px) {
+  .desktop-nav a {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 800px) {
+  .mobile-nav > a {
+    font-size: 16px;
+  }
+
+  .mobile-nav > .mobile-nav-cta {
+    font-size: 14px;
+  }
+
+  .footer-brand-block > p {
+    font-size: 13px;
+  }
+
+  .footer-column a,
+  .footer-column > span:not(.footer-label) {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 16px;
+    line-height: 1.72;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-copy strong {
+    font-size: 21px;
+  }
+
+  .brand-copy small {
+    margin-top: 4px;
+    font-size: 8px;
+    letter-spacing: 1.35px;
+  }
+
+  .brand-footer {
+    gap: 6px;
+  }
+
+  .brand-footer .brand-mark {
+    width: 43px;
+    height: 43px;
+  }
+
+  .brand-footer .brand-copy strong {
+    font-size: 22px;
+  }
+
+  .brand-footer .brand-copy small {
+    margin-top: 4px;
+    font-size: 7px;
+    letter-spacing: 1.15px;
+  }
+
+  .brand-intro-mark {
+    width: 108px;
+    height: 108px;
+    margin-bottom: 16px;
+  }
+
+  .brand-intro-wordmark strong {
+    font-size: clamp(42px, 12vw, 56px);
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: .11em;
+  }
+
+  .hero-description {
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .button {
+    font-size: 13px;
+  }
+
+  .text-link,
+  .underlined-link {
+    font-size: 13px;
+  }
+
+  .intro-text p,
+  .offer-copy > p,
+  .faq-intro > p {
+    font-size: 15px;
+  }
+
+  .image-caption {
+    font-size: 11px;
+  }
+
+  .cabinet-gallery-heading h3 {
+    font-size: 29px;
+  }
+
+  .cabinet-gallery-heading > p {
+    font-size: 13px;
+  }
+
+  .gallery-card figcaption span {
+    font-size: 10px;
+  }
+
+  .gallery-card figcaption strong {
+    font-size: 16px;
+  }
+
+  .value-item strong {
+    font-size: 16px;
+  }
+
+  .value-item p {
+    font-size: 14px;
+  }
+
+  .service-meta {
+    font-size: 10px;
+  }
+
+  .service-card h3 {
+    font-size: 21px;
+  }
+
+  .service-card > p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .service-link {
+    font-size: 13px;
+  }
+
+  .process-card-top > span {
+    font-size: 14px;
+  }
+
+  .process-card h3 {
+    font-size: 18px;
+  }
+
+  .process-card p,
+  .process-note {
+    font-size: 13px;
+  }
+
+  .offer-points li {
+    font-size: 14px;
+  }
+
+  .offer-price > span:first-child {
+    font-size: 10px;
+  }
+
+  .offer-price > small {
+    font-size: 11px;
+  }
+
+  .offer-price .offer-price-foot {
+    font-size: 9px;
+  }
+
+  .faq-question > span:nth-child(2) {
+    font-size: 15px;
+  }
+
+  .faq-answer-inner p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .contact-content > p {
+    font-size: 14px;
+  }
+
+  .contact-side-item > span {
+    font-size: 10px;
+  }
+
+  .contact-side-item > a,
+  .contact-side-item > strong {
+    font-size: 15px;
+  }
+
+  .contact-side-item > small {
+    font-size: 12px;
+  }
+
+  .footer-brand-block > p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .footer-label {
+    font-size: 10px;
+  }
+
+  .footer-column a,
+  .footer-column > span:not(.footer-label) {
+    font-size: 12px;
+  }
+
+  .footer-cta {
+    font-size: 16px;
+  }
+
+  .footer-availability {
+    font-size: 11px;
+  }
+
+  .footer-bottom {
+    font-size: 11px;
+  }
+
+  .quote-intro > p {
+    font-size: 14px;
+  }
+
+  .quote-benefit strong {
+    font-size: 15px;
+  }
+
+  .quote-benefit small {
+    font-size: 13px;
+  }
+
+  .quote-assurance p {
+    font-size: 13px;
+  }
+
+  .quote-assurance strong {
+    font-size: 14px;
+  }
+
+  .quote-fieldset legend {
+    font-size: 15px;
+  }
+
+  .quote-field-hint {
+    font-size: 13px;
+  }
+
+  .quote-project-number {
+    font-size: 10px;
+  }
+
+  .quote-project-name {
+    font-size: 12px;
+  }
+
+  .quote-field > span {
+    font-size: 13px;
+  }
+
+  .quote-field > span small {
+    font-size: 11px;
+  }
+
+  .quote-field input,
+  .quote-field select,
+  .quote-field textarea {
+    font-size: 16px;
+  }
+
+  .quote-form-footer > p {
+    font-size: 12px;
+  }
+
+  .quote-submit {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-footer .brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-footer .brand-copy strong {
+    font-size: 21px;
+  }
+
+  .brand-footer .brand-copy small {
+    font-size: 6.5px;
+    letter-spacing: 1px;
+  }
+}
