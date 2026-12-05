@@ -697,3 +697,46 @@ img { display: block; max-width: 100%; }
   }
   .brand-intro-rule { transform: scaleX(1); animation: none; }
 }
+
+
+/* Ações claras para levar o visitante ao formulário */
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 22px;
+}
+.contact-actions .button {
+  min-height: 56px;
+}
+.contact-whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,.78);
+  font-size: 10px;
+  font-weight: 600;
+  transition: color 180ms ease;
+}
+.contact-whatsapp-link:hover {
+  color: #fff;
+}
+@media (max-width: 560px) {
+  .contact-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .contact-actions .button {
+    width: 100%;
+    min-height: 54px;
+    justify-content: space-between;
+    gap: 12px;
+    padding-inline: 16px;
+    font-size: 10px;
+  }
+  .contact-whatsapp-link {
+    justify-content: center;
+    min-height: 40px;
+  }
+}
