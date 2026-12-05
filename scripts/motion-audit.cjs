@@ -45,25 +45,26 @@ async function auditViewport(browser, name, width, height) {
   );
 
   const parallax = await page.evaluate(async () => {
-    const image = document.querySelector(".intro-parallax img");
-    const wrapper = image?.parentElement;
-    if (!image || !wrapper) return null;
-    const rect = wrapper.getBoundingClientRect();
-    const documentTop = rect.top + window.scrollY;
-    const height = rect.height;
-    const sample = async (top) => {
-      window.scrollTo(0, Math.max(0, top));
+    const gallery = document.querySelector(".intro-gallery-scroll");
+    if (!gallery) return null;
+    const documentTop = gallery.getBoundingClientRect().top + window.scrollY;
+    const scrollDistance = Math.max(gallery.offsetHeight - window.innerHeight, 1);
+    const sample = async (progress) => {
+      window.scrollTo(0, documentTop + scrollDistance * progress);
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      return getComputedStyle(document.documentElement)
-        .getPropertyValue("--intro-parallax-x")
-        .trim();
+      const rootStyle = getComputedStyle(document.documentElement);
+      return {
+        parallax: rootStyle.getPropertyValue("--gallery-parallax").trim(),
+        offset: rootStyle.getPropertyValue("--gallery-offset").trim(),
+      };
     };
-    const first = await sample(documentTop - window.innerHeight * 0.35);
-    const second = await sample(documentTop + height * 0.72 - window.innerHeight * 0.35);
+    const first = await sample(0.15);
+    const second = await sample(0.85);
     return {
-      first,
-      second,
-      delta: Math.abs(parseFloat(second) - parseFloat(first)),
+      first: first.parallax,
+      second: second.parallax,
+      delta: Math.abs(parseFloat(second.parallax) - parseFloat(first.parallax)),
+      horizontalDelta: Math.abs(parseFloat(second.offset) - parseFloat(first.offset)),
     };
   });
 
@@ -123,7 +124,7 @@ async function auditViewport(browser, name, width, height) {
   await reducedPage.waitForTimeout(300);
   const reducedMotion = await reducedPage.evaluate(() => {
     const reveal = document.querySelector(".reveal");
-    const image = document.querySelector(".intro-parallax img");
+    const image = document.querySelector(".intro-gallery-slide img");
     return {
       motionReduced: document.documentElement.classList.contains("motion-reduced"),
       motionReady: document.documentElement.classList.contains("motion-ready"),
