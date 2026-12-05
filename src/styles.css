@@ -602,13 +602,13 @@ img { display: block; max-width: 100%; }
   stroke-dashoffset: 100;
 }
 .brand-mark-intro .brand-mark-primary {
-  animation: ambientar-mark-draw 1s .08s cubic-bezier(.65, 0, .25, 1) forwards;
+  animation: ambientar-mark-draw .78s .08s cubic-bezier(.65, 0, .25, 1) forwards;
 }
 .brand-mark-intro .brand-mark-crossbar {
-  animation: ambientar-mark-draw .48s .76s cubic-bezier(.65, 0, .25, 1) forwards;
+  animation: ambientar-mark-draw .38s .62s cubic-bezier(.65, 0, .25, 1) forwards;
 }
 .brand-mark-intro .brand-mark-detail {
-  animation: ambientar-mark-draw .55s .96s cubic-bezier(.65, 0, .25, 1) forwards;
+  animation: ambientar-mark-draw .38s .86s cubic-bezier(.65, 0, .25, 1) forwards;
 }
 .brand-intro-wordmark {
   display: flex;
@@ -616,7 +616,7 @@ img { display: block; max-width: 100%; }
   align-items: center;
   opacity: 0;
   transform: translateY(13px);
-  animation: ambientar-intro-rise .8s 1.02s cubic-bezier(.2, .7, .2, 1) forwards;
+  animation: ambientar-intro-rise .8s 1.24s cubic-bezier(.2, .7, .2, 1) forwards;
 }
 .brand-intro-wordmark strong {
   font-family: var(--font-display);
