@@ -852,7 +852,9 @@ function Index() {
                 ORÇAMENTO PERSONALIZADO
               </div>
               <h2>Vamos tirar seu projeto do papel?</h2>
-              <p>Conte o que você deseja planejar e receba um atendimento pensado para seu ambiente.</p>
+              <p>
+                Conte o que você deseja planejar e receba um atendimento pensado para seu ambiente.
+              </p>
             </div>
             <button
               className="button button-dark quote-cta-button"
@@ -1046,15 +1048,11 @@ function Index() {
                 <em>no seu próximo ambiente?</em>
               </h2>
               <p>
-                Conte o que você deseja transformar. Abra o formulário em uma janela separada ou,
-                se preferir, fale diretamente pelo WhatsApp.
+                Conte o que você deseja transformar. Abra o formulário em uma janela separada ou, se
+                preferir, fale diretamente pelo WhatsApp.
               </p>
               <div className="contact-actions">
-                <button
-                  className="button button-light"
-                  type="button"
-                  onClick={openQuoteModal}
-                >
+                <button className="button button-light" type="button" onClick={openQuoteModal}>
                   Preencher formulário de orçamento <ArrowUpRight size={18} />
                 </button>
                 <a
@@ -1153,7 +1151,6 @@ function Index() {
         </div>
       </footer>
 
-
       {quoteModalOpen && (
         <div
           className="quote-modal-backdrop"
@@ -1173,7 +1170,8 @@ function Index() {
                   <span className="quote-overline">ORÇAMENTO PERSONALIZADO</span>
                   <h3 id="quote-modal-title">Conte um pouco sobre seu projeto.</h3>
                   <p className="quote-modal-description">
-                    Preencha as etapas abaixo. Se ainda não tiver todas as respostas, podemos conversar.
+                    Preencha as etapas abaixo. Se ainda não tiver todas as respostas, podemos
+                    conversar.
                   </p>
                 </div>
                 <button
@@ -1264,7 +1262,7 @@ function Index() {
                     </label>
                   </div>
                 </fieldset>
-              
+
                 <fieldset className="quote-fieldset">
                   <legend>
                     <span>02</span> Onde e quando?
@@ -1352,7 +1350,7 @@ function Index() {
                     </label>
                   </div>
                 </fieldset>
-              
+
                 <fieldset className="quote-fieldset">
                   <legend>
                     <span>03</span> Como podemos falar com você?
@@ -1398,7 +1396,7 @@ function Index() {
                     </label>
                   </div>
                 </fieldset>
-              
+
                 <div className="quote-form-footer">
                   <p>
                     <ShieldCheck size={16} /> Ao enviar, suas informações serão encaminhadas à
