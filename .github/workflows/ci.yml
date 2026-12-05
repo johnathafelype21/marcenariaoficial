@@ -52,9 +52,9 @@ jobs:
 
       - name: Start production preview
         run: |
-          bun run preview -- --host 127.0.0.1 --port 4173 > /tmp/ambientar-preview.log 2>&1 &
+          bun run preview --host 127.0.0.1 --port 4173 > /tmp/ambientar-preview.log 2>&1 &
           for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+            if curl --fail --silent --max-time 3 http://127.0.0.1:4173/ > /dev/null; then
               exit 0
             fi
             sleep 2
