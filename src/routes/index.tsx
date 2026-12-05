@@ -63,7 +63,7 @@ const services = [
     description:
       "Gabinetes e soluções sob medida que combinam praticidade, proporção e materiais adequados para a rotina do ambiente.",
     image:
-      "https://images.unsplash.com/photo-1763485956310-55f3c0e822d5?auto=format&fit=crop&w=1100&q=85",
+      "/foto%20banheiro.png",
     alt: "Banheiro contemporâneo com bancada e gabinete planejado",
     message: "Olá! Quero planejar um banheiro ou lavabo.",
   },
@@ -538,7 +538,7 @@ function Index() {
               </figure>
               <figure className="gallery-card">
                 <img
-                  src="https://images.unsplash.com/photo-1763485956310-55f3c0e822d5?auto=format&fit=crop&w=1000&q=85"
+                  src="/foto%20banheiro.png"
                   alt="Gabinete de banheiro suspenso em madeira com gavetas planejadas"
                   loading="lazy"
                   decoding="async"
