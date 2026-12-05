@@ -533,7 +533,7 @@ img { display: block; max-width: 100%; }
   vector-effect: non-scaling-stroke;
 }
 .brand-mark-detail { stroke: #c9a98f; stroke-width: 1.8; }
-.brand-copy { gap: 0; }
+.brand-copy { display: flex; flex-direction: column; align-items: center; gap: 0; }
 .brand-copy strong {
   font-family: var(--font-display);
   font-size: 21px;
@@ -542,11 +542,13 @@ img { display: block; max-width: 100%; }
   line-height: .94;
 }
 .brand-copy small {
-  margin-top: 7px;
-  font-size: 7px;
+  margin-top: 6px;
+  font-size: 6.5px;
   font-weight: 650;
-  letter-spacing: 2.05px;
+  letter-spacing: 1.55px;
   line-height: 1;
+  text-align: center;
+  white-space: nowrap;
 }
 .brand-footer .brand-mark-detail { stroke: #d1ad91; }
 
@@ -676,7 +678,7 @@ img { display: block; max-width: 100%; }
   .brand { gap: 9px; }
   .brand-mark { width: 36px; height: 36px; }
   .brand-copy strong { font-size: 19px; letter-spacing: -1.1px; }
-  .brand-copy small { margin-top: 6px; font-size: 6px; letter-spacing: 1.75px; }
+  .brand-copy small { margin-top: 6px; font-size: 6px; letter-spacing: 1.4px; text-align: center; }
   .brand-intro-mark { width: 88px; height: 88px; margin-bottom: 20px; }
   .brand-intro-wordmark strong { font-size: clamp(40px, 12vw, 52px); }
   .brand-intro-wordmark span { font-size: 7px; letter-spacing: .29em; }
