@@ -560,7 +560,7 @@ function Index() {
             className="header-cta"
             href="#orcamento"
           >
-            <span>Orçamento grátis</span>
+            <span>Solicitar orçamento</span>
             <ArrowUpRight size={16} />
           </a>
           <button
@@ -585,7 +585,7 @@ function Index() {
             href="#orcamento"
             onClick={closeMenu}
           >
-            Solicitar orçamento <ArrowUpRight size={17} />
+            Preencher formulário <ArrowUpRight size={17} />
           </a>
         </nav>
       </header>
@@ -619,7 +619,7 @@ function Index() {
                   className="button button-light"
                   href="#orcamento"
                 >
-                  Solicitar orçamento grátis <ArrowUpRight size={18} />
+                  Preencher formulário <ArrowUpRight size={18} />
                 </a>
                 <a className="text-link text-link-light" href="#ambientes">
                   Explorar ambientes <ArrowDown size={16} />
@@ -1264,19 +1264,24 @@ function Index() {
                 <em>no seu próximo ambiente?</em>
               </h2>
               <p>
-                Conte sua ideia para a gente. O primeiro orçamento é gratuito e pode ser iniciado
-                diretamente pelo WhatsApp.
+                Conte o que você deseja transformar. Clique abaixo para preencher o formulário de
+                orçamento; se preferir, você também pode falar diretamente pelo WhatsApp.
               </p>
-              <a
-                className="button button-light"
-                href={whatsapp(
-                  "Olá! Quero solicitar um orçamento gratuito para móveis sob medida.",
-                )}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Conversar pelo WhatsApp <ArrowUpRight size={18} />
-              </a>
+              <div className="contact-actions">
+                <a className="button button-light" href="#orcamento">
+                  Preencher formulário de orçamento <ArrowUpRight size={18} />
+                </a>
+                <a
+                  className="contact-whatsapp-link"
+                  href={whatsapp(
+                    "Olá! Quero solicitar um orçamento gratuito para móveis sob medida.",
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Prefiro conversar pelo WhatsApp <ArrowUpRight size={15} />
+                </a>
+              </div>
             </div>
             <div className="contact-side">
               <div className="contact-side-item">
