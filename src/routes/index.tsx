@@ -1,10 +1,344 @@
+import { useEffect, useState } from "react";
+import {
+  ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Hammer,
+  Mail, MapPin, Menu, MessageCircle, MoveUpRight, PackageCheck,
+  Phone, Ruler, ShieldCheck, Sparkles, Layers3, X,
+} from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Tela em branco" }] }),
-  component: Index,
-});
+const PHONE = "5562994596143";
+const whatsapp = (message: string) =>
+  "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(message);
+
+const navigation = [
+  { label: "Início", href: "#inicio" },
+  { label: "Sobre", href: "#sobre" },
+  { label: "Ambientes", href: "#ambientes" },
+  { label: "Processo", href: "#processo" },
+  { label: "Dúvidas", href: "#duvidas" },
+];
+
+const services = [
+  {
+    number: "01", title: "Cozinhas planejadas", tag: "O ambiente em destaque",
+    description: "Um espaço pensado para acompanhar sua rotina, com circulação inteligente, marcenaria sob medida e cada detalhe no seu lugar.",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85",
+    alt: "Cozinha contemporânea com marcenaria em madeira natural",
+    message: "Olá! Quero planejar uma cozinha sob medida.",
+  },
+  {
+    number: "02", title: "Dormitórios & closets", tag: "Conforto e organização",
+    description: "Armários, painéis e closets desenhados para aproveitar melhor o espaço e deixar a organização mais natural no dia a dia.",
+    image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1100&q=85",
+    alt: "Dormitório contemporâneo com mobiliário planejado",
+    message: "Olá! Quero planejar meu quarto ou closet.",
+  },
+  {
+    number: "03", title: "Banheiros & lavabos", tag: "Detalhes funcionais",
+    description: "Gabinetes e soluções sob medida que combinam praticidade, proporção e materiais adequados para a rotina do ambiente.",
+    image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=85",
+    alt: "Banheiro contemporâneo com bancada e gabinete planejado",
+    message: "Olá! Quero planejar um banheiro ou lavabo.",
+  },
+  {
+    number: "04", title: "Salas & ambientes integrados", tag: "Integração com personalidade",
+    description: "Painéis, racks, divisórias e espaços gourmet que conectam os ambientes com unidade visual e aproveitamento inteligente.",
+    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=85",
+    alt: "Sala de estar contemporânea com painel de madeira",
+    message: "Olá! Quero planejar minha sala ou ambiente integrado.",
+  },
+];
+
+const steps = [
+  { number: "01", title: "Conversa inicial", description: "Conte o que você deseja transformar. Entendemos suas prioridades e reunimos as primeiras informações pelo WhatsApp.", icon: MessageCircle },
+  { number: "02", title: "Medição técnica", description: "As medidas do ambiente orientam o desenvolvimento de um projeto coerente com o espaço e com sua rotina.", icon: Ruler },
+  { number: "03", title: "Projeto personalizado", description: "Definimos a composição, a distribuição dos móveis e os acabamentos para dar forma à sua ideia.", icon: Layers3 },
+  { number: "04", title: "Fabricação sob medida", description: "Cada peça é produzida de acordo com as especificações definidas para o seu ambiente.", icon: Hammer },
+  { number: "05", title: "Entrega e montagem", description: "O projeto ganha forma no imóvel com montagem especializada e atenção aos detalhes de acabamento.", icon: PackageCheck },
+];
+
+const faqs = [
+  { question: "Quanto custa uma cozinha planejada?", answer: "As cozinhas planejadas da Ambientar partem de R$ 9.990,00, com possibilidade de parcelamento em até 12x no cartão de crédito. O valor final depende das medidas, da composição, dos acessórios e dos acabamentos escolhidos." },
+  { question: "Como faço para solicitar um orçamento?", answer: "É simples: clique em um dos botões de WhatsApp e conte um pouco sobre o ambiente. Você pode enviar medidas aproximadas ou a planta do imóvel para iniciar a avaliação. O orçamento inicial é gratuito." },
+  { question: "A Ambientar atende somente Goiânia?", answer: "O atendimento é voltado para Goiânia e região metropolitana. Envie sua localização pelo WhatsApp para confirmar a disponibilidade de atendimento no seu endereço." },
+  { question: "Os móveis são realmente feitos sob medida?", answer: "Sim. A proposta é desenvolver móveis personalizados de acordo com as dimensões, a arquitetura e as necessidades de cada ambiente, aproveitando melhor o espaço disponível." },
+  { question: "A montagem está incluída no orçamento?", answer: "A Ambientar oferece montagem especializada. A inclusão e as condições da montagem são detalhadas na proposta, de acordo com o escopo de cada projeto." },
+];
 
 function Index() {
-  return <div className="min-h-screen bg-white" />;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeFaq, setActiveFaq] = useState<number | null>(0);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 28);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add("motion-ready");
+    const elements = document.querySelectorAll<HTMLElement>(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((element) => element.classList.add("is-visible"));
+      return () => root.classList.remove("motion-ready");
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -48px 0px" });
+    elements.forEach((element) => observer.observe(element));
+    return () => {
+      observer.disconnect();
+      root.classList.remove("motion-ready");
+    };
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const update = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+        root.style.setProperty("--scroll-progress", String(progress));
+        root.style.setProperty("--hero-shift", Math.min(window.scrollY * 0.12, 92) + "px");
+        frame = 0;
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      if (frame) window.cancelAnimationFrame(frame);
+      root.style.removeProperty("--hero-shift");
+      root.style.removeProperty("--scroll-progress");
+    };
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <div className="site-shell">
+      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+      <div className="scroll-progress" aria-hidden="true" />
+
+      <header className={"site-header" + (scrolled ? " is-scrolled" : "")}>
+        <div className="header-inner">
+          <a className="brand" href="#inicio" aria-label="Ambientar — início">
+            <span className="brand-symbol" aria-hidden="true"><span /><span /></span>
+            <span className="brand-copy"><strong>ambientar</strong><small>MÓVEIS SOB MEDIDA</small></span>
+          </a>
+          <nav className="desktop-nav" aria-label="Navegação principal">
+            {navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
+          </nav>
+          <a className="header-cta" href={whatsapp("Olá! Quero solicitar um orçamento gratuito.")} target="_blank" rel="noreferrer">
+            <span>Orçamento grátis</span><ArrowUpRight size={16} />
+          </a>
+          <button className="menu-toggle" type="button" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+            {menuOpen ? <X size={23} /> : <Menu size={23} />}
+          </button>
+        </div>
+        <nav className={"mobile-nav" + (menuOpen ? " is-open" : "")} aria-label="Navegação mobile">
+          {navigation.map((item) => <a key={item.href} href={item.href} onClick={closeMenu}>{item.label}<ArrowUpRight size={16} /></a>)}
+          <a className="mobile-nav-cta" href={whatsapp("Olá! Quero solicitar um orçamento gratuito.")} target="_blank" rel="noreferrer" onClick={closeMenu}>Solicitar orçamento <ArrowUpRight size={17} /></a>
+        </nav>
+      </header>
+
+      <main id="conteudo">
+        <section className="hero" id="inicio">
+          <div className="hero-media" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90" alt="" fetchPriority="high" />
+          </div>
+          <div className="hero-shade" aria-hidden="true" />
+          <div className="hero-content container">
+            <div className="hero-copy">
+              <div className="eyebrow eyebrow-light"><span className="eyebrow-line" />MARCENARIA SOB MEDIDA · GOIÂNIA</div>
+              <h1>Seu espaço.<br />Sua essência.<br /><em>Feito para você.</em></h1>
+              <p className="hero-description">Móveis planejados que valorizam cada detalhe do seu lar. Design personalizado, fabricação sob medida e montagem especializada em Goiânia e região.</p>
+              <div className="hero-actions">
+                <a className="button button-light" href={whatsapp("Olá! Quero conversar sobre um projeto de móveis planejados.")} target="_blank" rel="noreferrer">Solicitar orçamento grátis <ArrowUpRight size={18} /></a>
+                <a className="text-link text-link-light" href="#ambientes">Explorar ambientes <ArrowDown size={16} /></a>
+              </div>
+            </div>
+            <div className="hero-bottom">
+              <div className="hero-proof"><span className="proof-icon"><Sparkles size={17} /></span><span><strong>Detalhes que fazem diferença</strong><small>Projetos pensados para a sua rotina</small></span></div>
+              <a className="hero-scroll" href="#sobre"><span>ROLE PARA DESCOBRIR</span><ArrowDown size={15} /></a>
+              <div className="hero-location"><MapPin size={15} />GOIÂNIA — GO</div>
+            </div>
+          </div>
+          <div className="hero-price-card">
+            <span className="price-overline">SEU NOVO PROJETO COMEÇA AQUI</span>
+            <span className="price-label">Cozinhas planejadas a partir de</span>
+            <strong>R$ 9.990<span>,00</span></strong>
+            <span className="price-installments">em até 12x no cartão</span>
+            <a href={whatsapp("Olá! Gostaria de saber mais sobre cozinhas planejadas a partir de R$ 9.990.")} target="_blank" rel="noreferrer">Conhecer condições <ArrowUpRight size={15} /></a>
+          </div>
+        </section>
+
+        <section className="intro-section section-pad" id="sobre">
+          <div className="container intro-grid">
+            <div className="intro-heading reveal">
+              <div className="eyebrow"><span className="eyebrow-line" />A AMBIENTAR</div>
+              <h2>Mais do que preencher espaços.<br /><em>Dar sentido a eles.</em></h2>
+            </div>
+            <div className="intro-text reveal reveal-delay-1">
+              <p>Cada ambiente tem uma dinâmica, uma personalidade e um jeito próprio de ser vivido. A marcenaria sob medida permite que o mobiliário acompanhe tudo isso — em vez de fazer o espaço se adaptar a ele.</p>
+              <p>Na Ambientar, cada projeto parte das suas necessidades e das características do imóvel para criar ambientes funcionais, equilibrados e com identidade.</p>
+              <a className="underlined-link" href="#processo">Conheça nosso processo <ArrowUpRight size={17} /></a>
+            </div>
+          </div>
+          <div className="container intro-image-wrap reveal">
+            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2000&q=85" alt="Ambiente residencial contemporâneo com marcenaria em madeira" loading="lazy" decoding="async" />
+            <div className="image-caption"><span>01 / 04</span><span>Design que conversa com a arquitetura.</span></div>
+          </div>
+          <div className="container values-row">
+            <div className="value-item reveal"><span className="value-icon"><Ruler size={20} /></span><div><strong>Personalização real</strong><p>Projetos desenvolvidos para as medidas do seu espaço.</p></div></div>
+            <div className="value-item reveal reveal-delay-1"><span className="value-icon"><Layers3 size={20} /></span><div><strong>Estética e função</strong><p>Beleza, organização e praticidade na mesma composição.</p></div></div>
+            <div className="value-item reveal reveal-delay-2"><span className="value-icon"><ShieldCheck size={20} /></span><div><strong>Atenção aos detalhes</strong><p>Do planejamento à montagem especializada.</p></div></div>
+          </div>
+        </section>
+
+        <section className="services-section section-pad" id="ambientes">
+          <div className="container">
+            <div className="section-heading reveal">
+              <div><div className="eyebrow"><span className="eyebrow-line" />AMBIENTES PLANEJADOS</div><h2>Cada ambiente,<br /><em>uma nova possibilidade.</em></h2></div>
+              <p>Soluções sob medida para diferentes momentos da sua casa. Descubra o que podemos criar juntos.</p>
+            </div>
+            <div className="services-grid">
+              {services.map((service, index) => (
+                <article className={"service-card reveal reveal-delay-" + (index % 3)} key={service.number}>
+                  <a className="service-image" href={whatsapp(service.message)} target="_blank" rel="noreferrer" aria-label={"Solicitar orçamento: " + service.title}>
+                    <img src={service.image} alt={service.alt} loading="lazy" decoding="async" />
+                    <span className="service-image-arrow"><ArrowUpRight size={20} /></span>
+                  </a>
+                  <div className="service-meta"><span>{service.number} / 04</span><span>{service.tag}</span></div>
+                  <h3>{service.title}</h3><p>{service.description}</p>
+                  <a className="service-link" href={whatsapp(service.message)} target="_blank" rel="noreferrer">Planejar este ambiente <ArrowRight size={16} /></a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="process-section section-pad" id="processo">
+          <div className="container">
+            <div className="section-heading process-heading reveal">
+              <div><div className="eyebrow eyebrow-light"><span className="eyebrow-line" />DO PRIMEIRO CONTATO À MONTAGEM</div><h2>Um caminho claro.<br /><em>Um projeto com a sua cara.</em></h2></div>
+              <p>Você acompanha cada etapa com clareza para transformar sua ideia em um ambiente planejado para viver.</p>
+            </div>
+            <div className="process-grid">
+              {steps.map((step, index) => {
+                const StepIcon = step.icon;
+                return <article className={"process-card reveal reveal-delay-" + (index % 3)} key={step.number}>
+                  <div className="process-card-top"><span>{step.number}</span><StepIcon size={23} strokeWidth={1.45} /></div>
+                  <h3>{step.title}</h3><p>{step.description}</p><span className="process-line" />
+                </article>;
+              })}
+            </div>
+            <div className="process-note reveal"><Check size={17} /><span>Planejamento personalizado, do início à instalação final.</span></div>
+          </div>
+        </section>
+
+        <section className="offer-section section-pad" id="cozinha">
+          <div className="container offer-grid">
+            <div className="offer-copy reveal">
+              <div className="eyebrow"><span className="eyebrow-line" />UM BOM COMEÇO PARA SUA CASA</div>
+              <h2>A cozinha dos seus planos.<br /><em>Mais perto da realidade.</em></h2>
+              <p>Um projeto de cozinha sob medida começa entendendo seu espaço, seus hábitos e o que realmente importa na sua rotina.</p>
+              <ul className="offer-points">
+                <li><Check size={17} />Projeto personalizado</li><li><Check size={17} />Fabricação sob medida</li><li><Check size={17} />Montagem especializada</li><li><Check size={17} />Orçamento inicial gratuito</li>
+              </ul>
+              <a className="button button-dark" href={whatsapp("Olá! Quero receber informações sobre a cozinha planejada a partir de R$ 9.990.")} target="_blank" rel="noreferrer">Quero planejar minha cozinha <ArrowUpRight size={18} /></a>
+            </div>
+            <div className="offer-visual reveal reveal-delay-1">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1300&q=85" alt="Cozinha planejada com acabamento em madeira e tons claros" loading="lazy" decoding="async" />
+              <div className="offer-price"><span>COZINHA PLANEJADA</span><small>A partir de</small><strong>R$ 9.990<span>,00</span></strong><small>em até 12x no cartão de crédito</small><div className="offer-price-rule" /><span className="offer-price-foot">ORÇAMENTO GRATUITO VIA WHATSAPP</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="faq-section section-pad" id="duvidas">
+          <div className="container faq-grid">
+            <div className="faq-intro reveal">
+              <div className="eyebrow"><span className="eyebrow-line" />PERGUNTAS FREQUENTES</div>
+              <h2>Antes de começar,<br /><em>vale saber.</em></h2>
+              <p>Reunimos algumas respostas para ajudar você a dar o primeiro passo com mais tranquilidade.</p>
+              <a className="underlined-link" href={whatsapp("Olá! Tenho uma dúvida sobre móveis planejados.")} target="_blank" rel="noreferrer">Fale com a Ambientar <ArrowUpRight size={17} /></a>
+            </div>
+            <div className="faq-list reveal reveal-delay-1">
+              {faqs.map((faq, index) => {
+                const open = activeFaq === index;
+                return <div className={"faq-item" + (open ? " is-open" : "")} key={faq.question}>
+                  <button className="faq-question" type="button" aria-expanded={open} aria-controls={"faq-answer-" + index} onClick={() => setActiveFaq(open ? null : index)}>
+                    <span className="faq-number">0{index + 1}</span><span>{faq.question}</span><ChevronDown size={19} />
+                  </button>
+                  <div className="faq-panel" id={"faq-answer-" + index} aria-hidden={!open}><div className="faq-answer-inner"><p>{faq.answer}</p></div></div>
+                </div>;
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-section section-pad" id="contato">
+          <div className="container contact-panel reveal">
+            <div className="contact-decoration" aria-hidden="true"><span /><span /><span /></div>
+            <div className="contact-content">
+              <div className="eyebrow eyebrow-light"><span className="eyebrow-line" />SEU PROJETO COMEÇA COM UMA CONVERSA</div>
+              <h2>Vamos pensar<br /><em>no seu próximo ambiente?</em></h2>
+              <p>Conte sua ideia para a gente. O primeiro orçamento é gratuito e pode ser iniciado diretamente pelo WhatsApp.</p>
+              <a className="button button-light" href={whatsapp("Olá! Quero solicitar um orçamento gratuito para móveis sob medida.")} target="_blank" rel="noreferrer">Conversar pelo WhatsApp <ArrowUpRight size={18} /></a>
+            </div>
+            <div className="contact-side">
+              <div className="contact-side-item"><span>ATENDIMENTO</span><strong>Goiânia e região</strong><small><MapPin size={14} />Goiás, Brasil</small></div>
+              <div className="contact-side-item"><span>WHATSAPP / TELEFONE</span><a href="tel:+5562994596143">(62) 99459-6143</a><small><Phone size={14} />Fale diretamente com a Ambientar</small></div>
+              <div className="contact-side-item"><span>E-MAIL</span><a href="mailto:ambientararmariosecozinhas@gmail.com">ambientararmariosecozinhas@gmail.com</a><small><Mail size={14} />Atendimento comercial</small></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container footer-main">
+          <div className="footer-brand-block">
+            <a className="brand brand-footer" href="#inicio"><span className="brand-symbol" aria-hidden="true"><span /><span /></span><span className="brand-copy"><strong>ambientar</strong><small>MÓVEIS SOB MEDIDA</small></span></a>
+            <p>Móveis planejados que respeitam o seu espaço e valorizam a sua maneira de viver.</p>
+          </div>
+          <div className="footer-column"><span className="footer-label">NAVEGUE</span><a href="#sobre">Sobre a Ambientar</a><a href="#ambientes">Ambientes</a><a href="#processo">Nosso processo</a><a href="#duvidas">Perguntas frequentes</a></div>
+          <div className="footer-column"><span className="footer-label">CONTATO</span><a href="tel:+5562994596143">(62) 99459-6143</a><a href="mailto:ambientararmariosecozinhas@gmail.com">E-mail</a><a href="https://www.instagram.com/marcenaria_especializada/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13} /></a><span>Goiânia — GO</span></div>
+          <div className="footer-cta-block"><span className="footer-label">VAMOS CONVERSAR?</span><a className="footer-cta" href={whatsapp("Olá! Quero falar sobre um projeto sob medida.")} target="_blank" rel="noreferrer">Iniciar conversa <MoveUpRight size={18} /></a><span className="footer-availability">Orçamento inicial gratuito</span></div>
+        </div>
+        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Ambientar Móveis sob Medida.</span><span>Feito para viver melhor.</span><a href="#inicio">Voltar ao topo ↑</a></div>
+      </footer>
+
+      <a className="floating-whatsapp" href={whatsapp("Olá! Vim pelo site da Ambientar e gostaria de um orçamento.")} target="_blank" rel="noreferrer" aria-label="Conversar com a Ambientar pelo WhatsApp"><MessageCircle size={23} /></a>
+      <div className="mobile-action-bar"><div><span>Seu projeto começa aqui</span><strong>Orçamento gratuito</strong></div><a href={whatsapp("Olá! Quero solicitar um orçamento gratuito.")} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={17} /></a></div>
+    </div>
+  );
 }
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Ambientar Móveis sob Medida | Móveis Planejados em Goiânia" },
+      { name: "description", content: "Marcenaria especializada em móveis planejados sob medida em Goiânia e região. Cozinhas a partir de R$ 9.990 em até 12x. Solicite seu orçamento gratuito." },
+      { name: "keywords", content: "móveis planejados Goiânia, marcenaria sob medida Goiânia, cozinha planejada Goiânia, quarto planejado, Ambientar Móveis sob Medida" },
+      { property: "og:title", content: "Ambientar Móveis sob Medida" },
+      { property: "og:description", content: "Design personalizado, fabricação sob medida e montagem especializada em Goiânia e região." },
+      { property: "og:type", content: "website" },
+      { property: "og:locale", content: "pt_BR" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});

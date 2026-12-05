@@ -1,24 +1,40 @@
-# marcenariaoficial
+# Ambientar Móveis sob Medida
 
-Criei uma tela totalmente em branco, somente isso. Só criar uma tela totalmente em branco.
+Landing page institucional da Ambientar Móveis sob Medida, marcenaria especializada em móveis planejados para Goiânia e região.
 
-This project was built with [Lovable](https://lovable.dev).
+## Stack
 
-## Build with Lovable
+- React 19
+- TanStack Start / TanStack Router
+- TypeScript
+- Vite
+- Tailwind CSS 4
+- Bun
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/f4913bab-6976-44ba-89b2-c2df213427af).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Desenvolvimento
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
+
+## Verificações
+
+```sh
+bun run lint
+bun run test
+bun run build
+```
+
+## Conteúdo e contatos
+
+- WhatsApp: (62) 99459-6143
+- E-mail: ambientararmariosecozinhas@gmail.com
+- Instagram: @marcenaria_especializada
+- Atendimento: Goiânia e região
+
+As fotografias atuais são imagens ilustrativas temporárias. Devem ser substituídas por fotos autorizadas de projetos reais da Ambientar quando forem disponibilizadas. Endereço físico, horários e condições específicas de montagem não foram publicados porque ainda precisam de validação com a empresa.
+
+## Integração Lovable
+
+O projeto permanece conectado à Lovable pelo diretório `.lovable/`. As alterações de código são feitas pelo GitHub na branch vinculada, sem utilizar o agente de IA da Lovable.
