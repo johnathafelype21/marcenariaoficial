@@ -1569,3 +1569,30 @@ body {
     transition-duration: .01ms;
   }
 }
+
+/* Alinhamento dimensional definitivo da assinatura Ambientar:
+   a largura do subtítulo acompanha a largura real do nome. */
+.brand .brand-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: max-content;
+  min-width: 0;
+}
+.brand .brand-copy strong {
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+}
+.brand .brand-copy small {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: 6.5px;
+  letter-spacing: .85px;
+  line-height: 1;
+  text-align: justify;
+  text-align-last: justify;
+  white-space: nowrap;
+}
