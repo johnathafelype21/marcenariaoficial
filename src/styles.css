@@ -495,3 +495,13 @@ img { display: block; max-width: 100%; }
   .quote-form-footer > p { max-width: none; }
   .quote-submit { width: 100%; }
 }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .quote-project-option,
+  .quote-field input,
+  .quote-field select,
+  .quote-field textarea {
+    transition-duration: 0.01ms;
+  }
+}
