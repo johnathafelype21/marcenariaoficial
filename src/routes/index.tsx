@@ -62,8 +62,7 @@ const services = [
     tag: "Detalhes funcionais",
     description:
       "Gabinetes e soluções sob medida que combinam praticidade, proporção e materiais adequados para a rotina do ambiente.",
-    image:
-      "/foto%20banheiro.png",
+    image: "/foto%20banheiro.png",
     alt: "Banheiro contemporâneo com bancada e gabinete planejado",
     message: "Olá! Quero planejar um banheiro ou lavabo.",
   },
