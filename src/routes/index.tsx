@@ -98,64 +98,150 @@ function Index() {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.add("motion-ready");
-    const elements = document.querySelectorAll<HTMLElement>(".reveal");
-    if (!("IntersectionObserver" in window)) {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
+    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    let observer: IntersectionObserver | null = null;
+
+    const revealEverything = () => {
       elements.forEach((element) => element.classList.add("is-visible"));
-      return () => root.classList.remove("motion-ready");
-    }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+    };
+
+    const stopObserver = () => {
+      observer?.disconnect();
+      observer = null;
+    };
+
+    const enableMotion = () => {
+      stopObserver();
+      root.classList.remove("motion-reduced");
+      root.classList.add("motion-ready");
+
+      if (!("IntersectionObserver" in window)) {
+        revealEverything();
+        return;
+      }
+
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer?.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: "0px 0px -40px 0px",
+      });
+
+      elements.forEach((element) => {
+        const isAlreadyInView = element.getBoundingClientRect().top < window.innerHeight * 0.92;
+        if (isAlreadyInView) {
+          element.classList.add("is-visible");
+        } else {
+          element.classList.remove("is-visible");
+          observer?.observe(element);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -48px 0px" });
-    elements.forEach((element) => observer.observe(element));
-    return () => {
-      observer.disconnect();
+    };
+
+    const enableReducedMotion = () => {
+      stopObserver();
       root.classList.remove("motion-ready");
+      root.classList.add("motion-reduced");
+      revealEverything();
+    };
+
+    const syncMotionPreference = () => {
+      if (motionPreference?.matches) {
+        enableReducedMotion();
+      } else {
+        enableMotion();
+      }
+    };
+
+    syncMotionPreference();
+    motionPreference?.addEventListener?.("change", syncMotionPreference);
+    motionPreference?.addListener?.(syncMotionPreference);
+
+    return () => {
+      stopObserver();
+      motionPreference?.removeEventListener?.("change", syncMotionPreference);
+      motionPreference?.removeListener?.(syncMotionPreference);
+      root.classList.remove("motion-ready", "motion-reduced");
     };
   }, []);
 
   useEffect(() => {
     const root = document.documentElement;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
+    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     const parallaxImage = document.querySelector<HTMLImageElement>(".intro-parallax img");
+    let frame = 0;
+    let reducedMotion = motionPreference?.matches ?? false;
+
+    const clearParallax = () => {
+      root.style.setProperty("--hero-shift", "0px");
+      root.style.setProperty("--scroll-progress", "0");
+      root.style.setProperty("--intro-parallax-x", "0px");
+      root.style.setProperty("--intro-parallax-y", "0px");
+      root.style.setProperty("--intro-parallax-scale", "1.08");
+    };
+
     const update = () => {
-      if (frame) return;
+      if (reducedMotion || frame) return;
+
       frame = window.requestAnimationFrame(() => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
-        root.style.setProperty("--scroll-progress", String(progress));
-        root.style.setProperty("--hero-shift", Math.min(window.scrollY * 0.12, 92) + "px");
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollProgress = maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0;
+        root.style.setProperty("--scroll-progress", String(scrollProgress));
+        root.style.setProperty("--hero-shift", `${Math.min(window.scrollY * 0.12, 92)}px`);
 
         const bounds = parallaxImage?.parentElement?.getBoundingClientRect();
-        if (parallaxImage && bounds) {
-          const parallaxProgress = Math.max(
+        if (bounds) {
+          const sectionProgress = Math.max(
             0,
             Math.min(1, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)),
           );
-          const maxShift = window.innerWidth <= 600 ? 42 : 88;
-          const horizontalOffset = (0.5 - parallaxProgress) * maxShift * 2;
-          parallaxImage.style.transform = `translate3d(${horizontalOffset.toFixed(2)}px, 0, 0) scale(1.08)`;
+          const maxShift = window.innerWidth <= 600 ? 42 : window.innerWidth <= 900 ? 64 : 88;
+          const horizontalOffset = (0.5 - sectionProgress) * maxShift * 2;
+          const verticalOffset = (0.5 - sectionProgress) * -20;
+
+          root.style.setProperty("--intro-parallax-x", `${horizontalOffset.toFixed(2)}px`);
+          root.style.setProperty("--intro-parallax-y", `${verticalOffset.toFixed(2)}px`);
+          root.style.setProperty("--intro-parallax-scale", "1.08");
         }
 
         frame = 0;
       });
     };
+
+    const syncMotionPreference = () => {
+      reducedMotion = motionPreference?.matches ?? false;
+      if (reducedMotion) {
+        if (frame) window.cancelAnimationFrame(frame);
+        frame = 0;
+        clearParallax();
+      } else {
+        update();
+      }
+    };
+
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+    motionPreference?.addEventListener?.("change", syncMotionPreference);
+    motionPreference?.addListener?.(syncMotionPreference);
+
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+      motionPreference?.removeEventListener?.("change", syncMotionPreference);
+      motionPreference?.removeListener?.(syncMotionPreference);
       if (frame) window.cancelAnimationFrame(frame);
       root.style.removeProperty("--hero-shift");
       root.style.removeProperty("--scroll-progress");
-      parallaxImage?.style.removeProperty("transform");
+      root.style.removeProperty("--intro-parallax-x");
+      root.style.removeProperty("--intro-parallax-y");
+      root.style.removeProperty("--intro-parallax-scale");
     };
   }, []);
 
