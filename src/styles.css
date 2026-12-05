@@ -307,7 +307,7 @@ img { display: block; max-width: 100%; }
   .hero { min-height: max(790px,100svh); }
   .hero-media img { object-position: 57% center; }
   .hero-shade { background: linear-gradient(90deg,rgba(20,21,19,.76),rgba(20,21,19,.37)),linear-gradient(0deg,rgba(20,21,19,.72) 0%,rgba(20,21,19,.04) 75%); }
-  .hero-content { padding-top: 108px; padding-bottom: 25px; }
+  .hero-content { padding-top: 132px; padding-bottom: 25px; }
   .hero-copy { padding-bottom: 0; }
   .eyebrow { font-size: 8px; letter-spacing: .14em; }
   .eyebrow-line { width: 23px; }
