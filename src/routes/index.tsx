@@ -253,6 +253,15 @@ function BrandPresentation() {
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
+    if (!visible) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [visible]);
+
+  useEffect(() => {
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const leaveTimer = window.setTimeout(() => setLeaving(true), reducedMotion ? 180 : 2450);
     const removeTimer = window.setTimeout(() => setVisible(false), reducedMotion ? 650 : 3300);
@@ -262,6 +271,11 @@ function BrandPresentation() {
       window.clearTimeout(removeTimer);
     };
   }, []);
+
+  const skipIntro = () => {
+    setLeaving(true);
+    window.setTimeout(() => setVisible(false), 780);
+  };
 
   if (!visible) return null;
 
@@ -285,7 +299,7 @@ function BrandPresentation() {
       <button
         className="brand-intro-skip"
         type="button"
-        onClick={() => setLeaving(true)}
+        onClick={skipIntro}
         aria-label="Pular apresentação da marca"
       >
         Pular <span aria-hidden="true">↗</span>
@@ -484,7 +498,8 @@ function Index() {
       "E-mail: " + (quoteForm.email || "Não informado"),
       "",
       "SOBRE O PROJETO",
-      "Ambiente: " + (quoteForm.projectType === "Outro" ? quoteForm.otherProject : quoteForm.projectType),
+      "Ambiente: " +
+        (quoteForm.projectType === "Outro" ? quoteForm.otherProject : quoteForm.projectType),
       "Tipo de imóvel: " + quoteForm.propertyType,
       "Situação do imóvel: " + quoteForm.projectStage,
       "Cidade: " + quoteForm.city,
@@ -907,7 +922,9 @@ function Index() {
                         onChange={(event) => updateQuote("projectStage", event.target.value)}
                         required
                       >
-                        <option value="" disabled>Selecione uma opção</option>
+                        <option value="" disabled>
+                          Selecione uma opção
+                        </option>
                         <option>Pronto para receber os móveis</option>
                         <option>Em reforma</option>
                         <option>Em construção</option>
