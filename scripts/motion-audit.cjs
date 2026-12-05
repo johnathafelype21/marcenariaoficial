@@ -7,9 +7,12 @@ const artifactDir = path.resolve("artifacts/motion-audit");
 fs.mkdirSync(artifactDir, { recursive: true });
 
 async function nextFrames(page) {
-  await page.evaluate(() => new Promise((resolve) => {
-    requestAnimationFrame(() => requestAnimationFrame(resolve));
-  }));
+  await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+      }),
+  );
 }
 
 async function auditViewport(browser, name, width, height) {
@@ -27,7 +30,9 @@ async function auditViewport(browser, name, width, height) {
     documentWidth: document.documentElement.scrollWidth,
     motionReady: document.documentElement.classList.contains("motion-ready"),
     revealCount: document.querySelectorAll(".reveal").length,
-    heroShiftAtTop: getComputedStyle(document.documentElement).getPropertyValue("--hero-shift").trim(),
+    heroShiftAtTop: getComputedStyle(document.documentElement)
+      .getPropertyValue("--hero-shift")
+      .trim(),
   }));
 
   await page.evaluate(() => {
@@ -36,7 +41,9 @@ async function auditViewport(browser, name, width, height) {
   });
   await nextFrames(page);
   const heroShiftAfterScroll = await page.evaluate(() =>
-    getComputedStyle(document.documentElement).getPropertyValue("--hero-shift").trim()
+    getComputedStyle(document.documentElement)
+      .getPropertyValue("--hero-shift")
+      .trim(),
   );
 
   const parallax = await page.evaluate(async () => {
@@ -48,11 +55,17 @@ async function auditViewport(browser, name, width, height) {
     const height = rect.height;
     const sample = async (top) => {
       window.scrollTo(0, Math.max(0, top));
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      return getComputedStyle(document.documentElement).getPropertyValue("--intro-parallax-x").trim();
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
+      return getComputedStyle(document.documentElement)
+        .getPropertyValue("--intro-parallax-x")
+        .trim();
     };
     const first = await sample(documentTop - window.innerHeight * 0.35);
-    const second = await sample(documentTop + height * 0.72 - window.innerHeight * 0.35);
+    const second = await sample(
+      documentTop + height * 0.72 - window.innerHeight * 0.35,
+    );
     return {
       first,
       second,
@@ -63,7 +76,8 @@ async function auditViewport(browser, name, width, height) {
   await page.evaluate(async () => {
     document.documentElement.style.scrollBehavior = "auto";
     const step = Math.max(240, Math.round(window.innerHeight * 0.7));
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const maxScroll =
+      document.documentElement.scrollHeight - window.innerHeight;
     for (let top = 0; top <= maxScroll; top += step) {
       window.scrollTo(0, top);
       await new Promise((resolve) => setTimeout(resolve, 65));
@@ -118,13 +132,16 @@ async function auditViewport(browser, name, width, height) {
     const reveal = document.querySelector(".reveal");
     const image = document.querySelector(".intro-parallax img");
     return {
-      motionReduced: document.documentElement.classList.contains("motion-reduced"),
+      motionReduced:
+        document.documentElement.classList.contains("motion-reduced"),
       motionReady: document.documentElement.classList.contains("motion-ready"),
       revealOpacity: reveal ? getComputedStyle(reveal).opacity : null,
       revealTransform: reveal ? getComputedStyle(reveal).transform : null,
       introTransform: image ? getComputedStyle(image).transform : null,
-      heroTransform: getComputedStyle(document.querySelector(".hero-media img")).transform,
-      transitionDuration: getComputedStyle(document.querySelector(".button")).transitionDuration,
+      heroTransform: getComputedStyle(document.querySelector(".hero-media img"))
+        .transform,
+      transitionDuration: getComputedStyle(document.querySelector(".button"))
+        .transitionDuration,
     };
   });
   await reducedPage.screenshot({
@@ -137,17 +154,23 @@ async function auditViewport(browser, name, width, height) {
   await reducedPage.waitForTimeout(150);
   const preferenceSwitch = await reducedPage.evaluate(() => ({
     motionReady: document.documentElement.classList.contains("motion-ready"),
-    motionReduced: document.documentElement.classList.contains("motion-reduced"),
+    motionReduced:
+      document.documentElement.classList.contains("motion-reduced"),
   }));
 
-  const fallbackPage = await browser.newPage({ viewport: { width: 1024, height: 900 } });
+  const fallbackPage = await browser.newPage({
+    viewport: { width: 1024, height: 900 },
+  });
   await fallbackPage.addInitScript(() => {
     Object.defineProperty(window, "IntersectionObserver", {
       configurable: true,
       value: undefined,
     });
   });
-  await fallbackPage.goto(baseUrl, { waitUntil: "networkidle", timeout: 45000 });
+  await fallbackPage.goto(baseUrl, {
+    waitUntil: "networkidle",
+    timeout: 45000,
+  });
   await fallbackPage.waitForTimeout(200);
   const observerFallback = await fallbackPage.evaluate(() => ({
     motionReady: document.documentElement.classList.contains("motion-ready"),
@@ -155,14 +178,15 @@ async function auditViewport(browser, name, width, height) {
     visibleCount: document.querySelectorAll(".reveal.is-visible").length,
   }));
 
-  const failed = results.filter((result) =>
-    !result.initial.motionReady ||
-    !result.heroParallaxChanged ||
-    !result.parallax ||
-    result.parallax.delta < 8 ||
-    !result.allRevealsAppear ||
-    !result.noHorizontalOverflow ||
-    result.pageErrors.length > 0
+  const failed = results.filter(
+    (result) =>
+      !result.initial.motionReady ||
+      !result.heroParallaxChanged ||
+      !result.parallax ||
+      result.parallax.delta < 8 ||
+      !result.allRevealsAppear ||
+      !result.noHorizontalOverflow ||
+      result.pageErrors.length > 0,
   );
   const reducedFailed =
     !reducedMotion.motionReduced ||
@@ -171,8 +195,10 @@ async function auditViewport(browser, name, width, height) {
     reducedMotion.revealTransform !== "none" ||
     reducedMotion.introTransform !== "none" ||
     reducedMotion.heroTransform !== "none";
-  const switchFailed = !preferenceSwitch.motionReady || preferenceSwitch.motionReduced;
-  const fallbackFailed = observerFallback.revealCount !== observerFallback.visibleCount;
+  const switchFailed =
+    !preferenceSwitch.motionReady || preferenceSwitch.motionReduced;
+  const fallbackFailed =
+    observerFallback.revealCount !== observerFallback.visibleCount;
 
   const report = {
     baseUrl,
@@ -180,7 +206,8 @@ async function auditViewport(browser, name, width, height) {
     reducedMotion,
     preferenceSwitch,
     observerFallback,
-    passed: failed.length === 0 && !reducedFailed && !switchFailed && !fallbackFailed,
+    passed:
+      failed.length === 0 && !reducedFailed && !switchFailed && !fallbackFailed,
   };
   console.log(JSON.stringify(report, null, 2));
   await browser.close();
