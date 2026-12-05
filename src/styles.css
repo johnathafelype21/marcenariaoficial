@@ -602,13 +602,13 @@ img { display: block; max-width: 100%; }
   stroke-dashoffset: 100;
 }
 .brand-mark-intro .brand-mark-primary {
-  animation: ambientar-mark-draw 1.2s .12s cubic-bezier(.65, 0, .25, 1) forwards;
+  animation: ambientar-mark-draw 1s .08s cubic-bezier(.65, 0, .25, 1) forwards;
 }
 .brand-mark-intro .brand-mark-crossbar {
-  animation: ambientar-mark-draw .55s .9s cubic-bezier(.65, 0, .25, 1) forwards;
+  animation: ambientar-mark-draw .48s .76s cubic-bezier(.65, 0, .25, 1) forwards;
 }
 .brand-mark-intro .brand-mark-detail {
-  animation: ambientar-mark-draw .65s 1.18s cubic-bezier(.65, 0, .25, 1) forwards;
+  animation: ambientar-mark-draw .55s .96s cubic-bezier(.65, 0, .25, 1) forwards;
 }
 .brand-intro-wordmark {
   display: flex;
