@@ -22,28 +22,28 @@ const services = [
   {
     number: "01", title: "Cozinhas planejadas", tag: "O ambiente em destaque",
     description: "Um espaço pensado para acompanhar sua rotina, com circulação inteligente, marcenaria sob medida e cada detalhe no seu lugar.",
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85",
+    image: "https://images.unsplash.com/photo-1761656630581-69a58e4e1c09?auto=format&fit=crop&w=1100&q=85",
     alt: "Cozinha contemporânea com marcenaria em madeira natural",
     message: "Olá! Quero planejar uma cozinha sob medida.",
   },
   {
     number: "02", title: "Dormitórios & closets", tag: "Conforto e organização",
     description: "Armários, painéis e closets desenhados para aproveitar melhor o espaço e deixar a organização mais natural no dia a dia.",
-    image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1100&q=85",
+    image: "https://images.unsplash.com/photo-1791140842017-ff731195de5c?auto=format&fit=crop&w=1100&q=85",
     alt: "Dormitório contemporâneo com mobiliário planejado",
     message: "Olá! Quero planejar meu quarto ou closet.",
   },
   {
     number: "03", title: "Banheiros & lavabos", tag: "Detalhes funcionais",
     description: "Gabinetes e soluções sob medida que combinam praticidade, proporção e materiais adequados para a rotina do ambiente.",
-    image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=85",
+    image: "https://images.unsplash.com/photo-1763485956310-55f3c0e822d5?auto=format&fit=crop&w=1100&q=85",
     alt: "Banheiro contemporâneo com bancada e gabinete planejado",
     message: "Olá! Quero planejar um banheiro ou lavabo.",
   },
   {
     number: "04", title: "Salas & ambientes integrados", tag: "Integração com personalidade",
     description: "Painéis, racks, divisórias e espaços gourmet que conectam os ambientes com unidade visual e aproveitamento inteligente.",
-    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=85",
+    image: "https://images.unsplash.com/photo-1794250346636-ea20b56e8528?auto=format&fit=crop&w=1100&q=85",
     alt: "Sala de estar contemporânea com painel de madeira",
     message: "Olá! Quero planejar minha sala ou ambiente integrado.",
   },
@@ -64,6 +64,25 @@ const faqs = [
   { question: "Os móveis são realmente feitos sob medida?", answer: "Sim. A proposta é desenvolver móveis personalizados de acordo com as dimensões, a arquitetura e as necessidades de cada ambiente, aproveitando melhor o espaço disponível." },
   { question: "A montagem está incluída no orçamento?", answer: "A Ambientar oferece montagem especializada. A inclusão e as condições da montagem são detalhadas na proposta, de acordo com o escopo de cada projeto." },
 ];
+
+function WhatsAppMark() {
+  return (
+    <svg viewBox="0 0 32 32" width="25" height="25" aria-hidden="true" fill="none">
+      <path d="M16 3.1A12.8 12.8 0 0 0 4.9 22.3L3.4 28.7l6.5-1.7A12.8 12.8 0 1 0 16 3.1Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M11.3 9.8c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.7c.2.3 2.6 4.1 6.3 5.6 3.1 1.2 3.7 1 4.4.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.8-.5-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-.9 1.2-1.1 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.8-1.1-1-1.8-2.2-2-2.6-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.8-2-1.1-2.7Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function InstagramMark() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none">
+      <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="17.5" cy="6.7" r="1.1" fill="currentColor" />
+    </svg>
+  );
+}
 
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -111,6 +130,14 @@ function Index() {
         const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
         root.style.setProperty("--scroll-progress", String(progress));
         root.style.setProperty("--hero-shift", Math.min(window.scrollY * 0.12, 92) + "px");
+        const parallaxImage = document.querySelector<HTMLImageElement>(".intro-parallax img");
+        const parallaxBounds = parallaxImage?.parentElement?.getBoundingClientRect();
+        if (parallaxImage && parallaxBounds) {
+          const progress = Math.max(0, Math.min(1, (window.innerHeight - parallaxBounds.top) / (window.innerHeight + parallaxBounds.height)));
+          parallaxImage.style.setProperty("--parallax-x", ((progress - 0.5) * 64).toFixed(2) + "px");
+          parallaxImage.style.setProperty("--parallax-y", ((progress - 0.5) * -26).toFixed(2) + "px");
+          parallaxImage.style.setProperty("--parallax-scale", (1.12 - progress * 0.07).toFixed(3));
+        }
         frame = 0;
       });
     };
@@ -123,6 +150,10 @@ function Index() {
       if (frame) window.cancelAnimationFrame(frame);
       root.style.removeProperty("--hero-shift");
       root.style.removeProperty("--scroll-progress");
+      const parallaxImage = document.querySelector<HTMLImageElement>(".intro-parallax img");
+      parallaxImage?.style.removeProperty("--parallax-x");
+      parallaxImage?.style.removeProperty("--parallax-y");
+      parallaxImage?.style.removeProperty("--parallax-scale");
     };
   }, []);
 
@@ -158,7 +189,7 @@ function Index() {
       <main id="conteudo">
         <section className="hero" id="inicio">
           <div className="hero-media" aria-hidden="true">
-            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90" alt="" fetchPriority="high" />
+            <img src="https://images.unsplash.com/photo-1771287490583-ab03482ba338?auto=format&fit=crop&w=2400&q=90" alt="" fetchPriority="high" />
           </div>
           <div className="hero-shade" aria-hidden="true" />
           <div className="hero-content container">
@@ -190,17 +221,40 @@ function Index() {
           <div className="container intro-grid">
             <div className="intro-heading reveal">
               <div className="eyebrow"><span className="eyebrow-line" />A AMBIENTAR</div>
-              <h2>Mais do que preencher espaços.<br /><em>Dar sentido a eles.</em></h2>
+              <h2>Marcenaria que aproveita cada espaço.<br /><em>Feita para a sua rotina.</em></h2>
             </div>
             <div className="intro-text reveal reveal-delay-1">
-              <p>Cada ambiente tem uma dinâmica, uma personalidade e um jeito próprio de ser vivido. A marcenaria sob medida permite que o mobiliário acompanhe tudo isso — em vez de fazer o espaço se adaptar a ele.</p>
-              <p>Na Ambientar, cada projeto parte das suas necessidades e das características do imóvel para criar ambientes funcionais, equilibrados e com identidade.</p>
+              <p>Armários, gavetas, painéis, nichos e bancadas podem transformar cada centímetro da casa em espaço útil. É a marcenaria que se adapta ao imóvel — nunca o contrário.</p>
+              <p>Na Ambientar, os móveis são planejados de acordo com as medidas, a rotina e o estilo de cada cliente, com atenção à distribuição interna, aos acabamentos e à integração com o ambiente.</p>
               <a className="underlined-link" href="#processo">Conheça nosso processo <ArrowUpRight size={17} /></a>
             </div>
           </div>
-          <div className="container intro-image-wrap reveal">
-            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2000&q=85" alt="Ambiente residencial contemporâneo com marcenaria em madeira" loading="lazy" decoding="async" />
-            <div className="image-caption"><span>01 / 04</span><span>Design que conversa com a arquitetura.</span></div>
+          <div className="container intro-image-wrap intro-parallax reveal">
+            <img src="https://images.unsplash.com/photo-1755288556391-c4911fa13627?auto=format&fit=crop&w=2000&q=88" alt="Sala de estar com mobiliário em madeira e painel planejado, fotografada para um projeto de marcenaria" loading="lazy" decoding="async" />
+            <div className="image-caption"><span>01 / 04</span><span>Marcenaria planejada integrada ao ambiente.</span></div>
+          </div>
+          <div className="container cabinet-gallery reveal">
+            <div className="cabinet-gallery-heading">
+              <div>
+                <div className="eyebrow"><span className="eyebrow-line" />SOLUÇÕES EM MARCENARIA</div>
+                <h3>O cuidado aparece <em>em cada detalhe.</em></h3>
+              </div>
+              <p>Referências visuais de cozinhas, closets e gabinetes com armários e soluções de armazenamento sob medida.</p>
+            </div>
+            <div className="cabinet-gallery-grid">
+              <figure className="gallery-card">
+                <img src="https://images.unsplash.com/photo-1778074976002-6e5d96cc294a?auto=format&fit=crop&w=1000&q=85" alt="Cozinha com armários planejados em madeira clara e bancada integrada" loading="lazy" decoding="async" />
+                <figcaption><span>01 / COZINHA</span><strong>Armários e bancadas</strong></figcaption>
+              </figure>
+              <figure className="gallery-card">
+                <img src="https://images.unsplash.com/photo-1791140842017-ff731195de5c?auto=format&fit=crop&w=1000&q=85" alt="Closet sob medida com prateleiras de madeira, gavetas e iluminação integrada" loading="lazy" decoding="async" />
+                <figcaption><span>02 / DORMITÓRIO</span><strong>Closets personalizados</strong></figcaption>
+              </figure>
+              <figure className="gallery-card">
+                <img src="https://images.unsplash.com/photo-1763485956310-55f3c0e822d5?auto=format&fit=crop&w=1000&q=85" alt="Gabinete de banheiro suspenso em madeira com gavetas planejadas" loading="lazy" decoding="async" />
+                <figcaption><span>03 / BANHEIRO</span><strong>Gabinetes sob medida</strong></figcaption>
+              </figure>
+            </div>
           </div>
           <div className="container values-row">
             <div className="value-item reveal"><span className="value-icon"><Ruler size={20} /></span><div><strong>Personalização real</strong><p>Projetos desenvolvidos para as medidas do seu espaço.</p></div></div>
@@ -262,7 +316,7 @@ function Index() {
               <a className="button button-dark" href={whatsapp("Olá! Quero receber informações sobre a cozinha planejada a partir de R$ 9.990.")} target="_blank" rel="noreferrer">Quero planejar minha cozinha <ArrowUpRight size={18} /></a>
             </div>
             <div className="offer-visual reveal reveal-delay-1">
-              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1300&q=85" alt="Cozinha planejada com acabamento em madeira e tons claros" loading="lazy" decoding="async" />
+              <img src="https://images.unsplash.com/photo-1764526624453-db32c24eca55?auto=format&fit=crop&w=1300&q=85" alt="Cozinha planejada com armários de madeira, ilha central e armazenamento integrado" loading="lazy" decoding="async" />
               <div className="offer-price"><span>COZINHA PLANEJADA</span><small>A partir de</small><strong>R$ 9.990<span>,00</span></strong><small>em até 12x no cartão de crédito</small><div className="offer-price-rule" /><span className="offer-price-foot">ORÇAMENTO GRATUITO VIA WHATSAPP</span></div>
             </div>
           </div>
@@ -321,7 +375,10 @@ function Index() {
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} Ambientar Móveis sob Medida.</span><span>Feito para viver melhor.</span><a href="#inicio">Voltar ao topo ↑</a></div>
       </footer>
 
-      <a className="floating-whatsapp" href={whatsapp("Olá! Vim pelo site da Ambientar e gostaria de um orçamento.")} target="_blank" rel="noreferrer" aria-label="Conversar com a Ambientar pelo WhatsApp"><MessageCircle size={23} /></a>
+      <div className="floating-social-stack" aria-label="Redes sociais da Ambientar">
+        <a className="floating-social floating-instagram" href="https://www.instagram.com/marcenaria_especializada/" target="_blank" rel="noreferrer" aria-label="Abrir Instagram da Ambientar"><InstagramMark /></a>
+        <a className="floating-social floating-whatsapp" href={whatsapp("Olá! Vim pelo site da Ambientar e gostaria de um orçamento.")} target="_blank" rel="noreferrer" aria-label="Conversar com a Ambientar pelo WhatsApp"><WhatsAppMark /></a>
+      </div>
       <div className="mobile-action-bar"><div><span>Seu projeto começa aqui</span><strong>Orçamento gratuito</strong></div><a href={whatsapp("Olá! Quero solicitar um orçamento gratuito.")} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={17} /></a></div>
     </div>
   );
