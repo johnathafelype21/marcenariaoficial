@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ambientar-motion-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -22,24 +26,33 @@ jobs:
         with:
           node-version: 24
 
-      - name: Install dependencies and Playwright
-        run: npm install --no-package-lock --no-audit --no-fund playwright
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install application dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install Playwright separately
+        run: |
+          mkdir -p /tmp/ambientar-playwright
+          printf '{"private":true}' > /tmp/ambientar-playwright/package.json
+          npm install --prefix /tmp/ambientar-playwright --no-package-lock --no-audit --no-fund playwright
 
       - name: Lint
-        run: npm run lint
+        run: bun run lint
 
       - name: Unit tests
-        run: npm test
+        run: bun run test
 
       - name: Production build
-        run: npm run build
+        run: bun run build
 
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: PATH="/tmp/ambientar-playwright/node_modules/.bin:$PATH" playwright install --with-deps chromium
 
       - name: Start production preview
         run: |
-          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/ambientar-preview.log 2>&1 &
+          bun run preview -- --host 127.0.0.1 --port 4173 > /tmp/ambientar-preview.log 2>&1 &
           for attempt in $(seq 1 30); do
             if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
               exit 0
@@ -50,6 +63,8 @@ jobs:
           exit 1
 
       - name: Test desktop, tablet, mobile and reduced motion
+        env:
+          NODE_PATH: /tmp/ambientar-playwright/node_modules
         run: node scripts/motion-audit.cjs
 
       - name: Upload visual audit screenshots
