@@ -594,21 +594,18 @@ img { display: block; max-width: 100%; }
   place-items: center;
   margin-bottom: 22px;
 }
-.brand-mark-intro { width: 100%; height: 100%; }
+.brand-mark-intro {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .brand-mark-intro .brand-mark-primary,
 .brand-mark-intro .brand-mark-crossbar,
 .brand-mark-intro .brand-mark-detail {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-}
-.brand-mark-intro .brand-mark-primary {
-  animation: ambientar-mark-draw .78s .08s cubic-bezier(.65, 0, .25, 1) forwards;
-}
-.brand-mark-intro .brand-mark-crossbar {
-  animation: ambientar-mark-draw .38s .62s cubic-bezier(.65, 0, .25, 1) forwards;
-}
-.brand-mark-intro .brand-mark-detail {
-  animation: ambientar-mark-draw .38s .86s cubic-bezier(.65, 0, .25, 1) forwards;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: none;
 }
 .brand-intro-wordmark {
   display: flex;
@@ -670,7 +667,6 @@ img { display: block; max-width: 100%; }
 }
 .brand-intro-skip:hover { border-color: rgba(244,240,232,.55); background: rgba(244,240,232,.06); color: #fff; }
 .brand-intro-skip span { color: #c9a98f; font-size: 13px; }
-@keyframes ambientar-mark-draw { to { stroke-dashoffset: 0; } }
 @keyframes ambientar-intro-rise { to { opacity: 1; transform: translateY(0); } }
 @keyframes ambientar-intro-rule { to { transform: scaleX(1); } }
 
