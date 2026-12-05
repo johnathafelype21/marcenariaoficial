@@ -523,16 +523,15 @@ img { display: block; max-width: 100%; }
 .brand { gap: 12px; }
 .brand-mark { display: block; width: 42px; height: 42px; flex: 0 0 auto; overflow: visible; }
 .brand-mark-primary,
-.brand-mark-crossbar,
-.brand-mark-detail {
+.brand-mark-crossbar {
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.35;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
+  stroke-width: 2.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
-.brand-mark-detail { stroke: #c9a98f; stroke-width: 1.8; }
+.brand-mark-crossbar { stroke-width: 2.15; }
 .brand-copy { display: flex; flex-direction: column; align-items: center; gap: 0; }
 .brand-copy strong {
   font-family: var(--font-display);
@@ -550,7 +549,6 @@ img { display: block; max-width: 100%; }
   text-align: center;
   white-space: nowrap;
 }
-.brand-footer .brand-mark-detail { stroke: #d1ad91; }
 
 .brand-intro {
   position: fixed;
@@ -596,8 +594,7 @@ img { display: block; max-width: 100%; }
 }
 .brand-mark-intro { width: 100%; height: 100%; }
 .brand-mark-intro .brand-mark-primary,
-.brand-mark-intro .brand-mark-crossbar,
-.brand-mark-intro .brand-mark-detail {
+.brand-mark-intro .brand-mark-crossbar {
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
 }
@@ -606,9 +603,6 @@ img { display: block; max-width: 100%; }
 }
 .brand-mark-intro .brand-mark-crossbar {
   animation: ambientar-mark-draw .55s .9s cubic-bezier(.65, 0, .25, 1) forwards;
-}
-.brand-mark-intro .brand-mark-detail {
-  animation: ambientar-mark-draw .65s 1.18s cubic-bezier(.65, 0, .25, 1) forwards;
 }
 .brand-intro-wordmark {
   display: flex;
@@ -688,8 +682,7 @@ img { display: block; max-width: 100%; }
 @media not all {
   .brand-intro { transition-duration: .01ms; }
   .brand-mark-intro .brand-mark-primary,
-  .brand-mark-intro .brand-mark-crossbar,
-  .brand-mark-intro .brand-mark-detail {
+  .brand-mark-intro .brand-mark-crossbar {
     stroke-dashoffset: 0;
     animation: none;
   }
