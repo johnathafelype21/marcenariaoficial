@@ -29,8 +29,8 @@ const navigation = [
   { label: "Início", href: "#inicio" },
   { label: "Sobre", href: "#sobre" },
   { label: "Ambientes", href: "#ambientes" },
-  { label: "Processo", href: "#processo" },
   { label: "Orçamento", href: "#orcamento" },
+  { label: "Processo", href: "#processo" },
   { label: "Dúvidas", href: "#duvidas" },
 ];
 
