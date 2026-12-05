@@ -442,8 +442,9 @@ function Index() {
     ].join("\n");
 
     const destination = whatsapp(message);
-    const popup = window.open(destination, "_blank", "noopener,noreferrer");
-    if (!popup) window.location.href = destination;
+    const popup = window.open(destination, "_blank");
+    if (popup) popup.opener = null;
+    else window.location.href = destination;
   };
 
   return (
