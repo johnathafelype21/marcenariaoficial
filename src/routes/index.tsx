@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -30,6 +30,7 @@ const navigation = [
   { label: "Sobre", href: "#sobre" },
   { label: "Ambientes", href: "#ambientes" },
   { label: "Processo", href: "#processo" },
+  { label: "Orçamento", href: "#orcamento" },
   { label: "Dúvidas", href: "#duvidas" },
 ];
 
@@ -164,7 +165,7 @@ const faqs = [
   {
     question: "Como faço para solicitar um orçamento?",
     answer:
-      "É simples: clique em um dos botões de WhatsApp e conte um pouco sobre o ambiente. Você pode enviar medidas aproximadas ou a planta do imóvel para iniciar a avaliação. O orçamento inicial é gratuito.",
+      "Preencha o formulário de orçamento no site com as informações básicas do ambiente. Se preferir, também pode iniciar a conversa diretamente pelo WhatsApp. O primeiro contato é gratuito.",
   },
   {
     question: "A Ambientar atende somente Goiânia?",
@@ -181,6 +182,33 @@ const faqs = [
     answer:
       "A Ambientar oferece montagem especializada. A inclusão e as condições da montagem são detalhadas na proposta, de acordo com o escopo de cada projeto.",
   },
+];
+
+type QuoteFormData = {
+  projectType: string;
+  otherProject: string;
+  propertyType: string;
+  projectStage: string;
+  city: string;
+  neighborhood: string;
+  dimensions: string;
+  timeline: string;
+  budget: string;
+  details: string;
+  name: string;
+  phone: string;
+  email: string;
+};
+
+const projectTypes = [
+  "Cozinha",
+  "Quarto / closet",
+  "Banheiro / lavabo",
+  "Sala / painel",
+  "Área gourmet",
+  "Lavanderia",
+  "Ambiente completo",
+  "Outro",
 ];
 
 function WhatsAppMark() {
@@ -214,6 +242,21 @@ function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [scrolled, setScrolled] = useState(false);
+  const [quoteForm, setQuoteForm] = useState<QuoteFormData>({
+    projectType: "",
+    otherProject: "",
+    propertyType: "",
+    projectStage: "",
+    city: "",
+    neighborhood: "",
+    dimensions: "",
+    timeline: "Ainda sem prazo definido",
+    budget: "Prefiro conversar antes",
+    details: "",
+    name: "",
+    phone: "",
+    email: "",
+  });
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 28);
@@ -369,6 +412,40 @@ function Index() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  const updateQuote = (field: keyof QuoteFormData, value: string) => {
+    setQuoteForm((current) => ({ ...current, [field]: value }));
+  };
+
+  const submitQuote = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const message = [
+      "Olá! Quero solicitar um orçamento pelo site da Ambientar.",
+      "",
+      "DADOS DE CONTATO",
+      "Nome: " + quoteForm.name,
+      "WhatsApp: " + quoteForm.phone,
+      "E-mail: " + (quoteForm.email || "Não informado"),
+      "",
+      "SOBRE O PROJETO",
+      "Ambiente: " + (quoteForm.projectType === "Outro" ? quoteForm.otherProject : quoteForm.projectType),
+      "Tipo de imóvel: " + quoteForm.propertyType,
+      "Situação do imóvel: " + quoteForm.projectStage,
+      "Cidade: " + quoteForm.city,
+      "Bairro: " + (quoteForm.neighborhood || "Não informado"),
+      "Medidas aproximadas: " + (quoteForm.dimensions || "Ainda não tenho"),
+      "Prazo desejado: " + quoteForm.timeline,
+      "Faixa de investimento: " + quoteForm.budget,
+      "",
+      "DETALHES",
+      quoteForm.details || "Sem observações adicionais.",
+    ].join("\n");
+
+    const destination = whatsapp(message);
+    const popup = window.open(destination, "_blank", "noopener,noreferrer");
+    if (!popup) window.location.href = destination;
+  };
+
   return (
     <div className="site-shell">
       <a className="skip-link" href="#conteudo">
@@ -397,7 +474,7 @@ function Index() {
           </nav>
           <a
             className="header-cta"
-            href={whatsapp("Olá! Quero solicitar um orçamento gratuito.")}
+            href="#orcamento"
             target="_blank"
             rel="noreferrer"
           >
@@ -423,7 +500,7 @@ function Index() {
           ))}
           <a
             className="mobile-nav-cta"
-            href={whatsapp("Olá! Quero solicitar um orçamento gratuito.")}
+            href="#orcamento"
             target="_blank"
             rel="noreferrer"
             onClick={closeMenu}
@@ -460,7 +537,7 @@ function Index() {
               <div className="hero-actions">
                 <a
                   className="button button-light"
-                  href={whatsapp("Olá! Quero conversar sobre um projeto de móveis planejados.")}
+                  href="#orcamento"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -660,6 +737,256 @@ function Index() {
                   </a>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="quote-section section-pad" id="orcamento">
+          <div className="container quote-layout">
+            <div className="quote-intro reveal">
+              <div className="eyebrow">
+                <span className="eyebrow-line" />
+                ORÇAMENTO PERSONALIZADO
+              </div>
+              <h2>
+                Sua ideia merece
+                <br />
+                <em>um projeto pensado nos detalhes.</em>
+              </h2>
+              <p>
+                Responda algumas perguntas rápidas para entendermos o que você precisa. Com essas
+                informações, conseguimos iniciar uma conversa muito mais objetiva sobre seu móvel.
+              </p>
+              <div className="quote-benefits">
+                <div className="quote-benefit">
+                  <span>01</span>
+                  <div>
+                    <strong>Do seu jeito</strong>
+                    <small>Projeto pensado para seu espaço e sua rotina.</small>
+                  </div>
+                </div>
+                <div className="quote-benefit">
+                  <span>02</span>
+                  <div>
+                    <strong>Sem compromisso</strong>
+                    <small>O primeiro contato e a avaliação inicial são gratuitos.</small>
+                  </div>
+                </div>
+                <div className="quote-benefit">
+                  <span>03</span>
+                  <div>
+                    <strong>Atendimento próximo</strong>
+                    <small>Retorno da equipe pelo WhatsApp.</small>
+                  </div>
+                </div>
+              </div>
+              <div className="quote-assurance">
+                <span><MessageCircle size={20} /></span>
+                <p>
+                  <strong>Não precisa ter tudo definido.</strong>
+                  Se ainda não tiver medidas ou referências, tudo bem. Conte o que já sabe e a
+                  gente ajuda a organizar as próximas etapas.
+                </p>
+              </div>
+            </div>
+
+            <div className="quote-card reveal reveal-delay-1">
+              <div className="quote-card-header">
+                <div>
+                  <span className="quote-overline">VAMOS COMEÇAR</span>
+                  <h3>Conte um pouco sobre seu projeto.</h3>
+                </div>
+                <span className="quote-card-index">01 — 03</span>
+              </div>
+
+              <form className="quote-form" onSubmit={submitQuote}>
+                <fieldset className="quote-fieldset">
+                  <legend><span>01</span> O que você deseja planejar?</legend>
+                  <p className="quote-field-hint">Escolha o ambiente principal do seu projeto.</p>
+                  <div className="quote-project-grid">
+                    {projectTypes.map((type, index) => (
+                      <label
+                        className={"quote-project-option" + (quoteForm.projectType === type ? " is-selected" : "")}
+                        key={type}
+                      >
+                        <input
+                          type="radio"
+                          name="projectType"
+                          value={type}
+                          checked={quoteForm.projectType === type}
+                          onChange={() => updateQuote("projectType", type)}
+                          required
+                        />
+                        <span className="quote-project-number">0{index + 1}</span>
+                        <span className="quote-project-name">{type}</span>
+                        <span className="quote-project-check"><Check size={14} /></span>
+                      </label>
+                    ))}
+                  </div>
+                  {quoteForm.projectType === "Outro" && (
+                    <label className="quote-field quote-other-field">
+                      <span>Qual ambiente ou móvel?</span>
+                      <input
+                        type="text"
+                        value={quoteForm.otherProject}
+                        onChange={(event) => updateQuote("otherProject", event.target.value)}
+                        placeholder="Ex.: escritório, home office, painel..."
+                        required
+                      />
+                    </label>
+                  )}
+                  <div className="quote-form-grid">
+                    <label className="quote-field">
+                      <span>Tipo de imóvel</span>
+                      <select
+                        value={quoteForm.propertyType}
+                        onChange={(event) => updateQuote("propertyType", event.target.value)}
+                        required
+                      >
+                        <option value="" disabled>Selecione uma opção</option>
+                        <option>Casa</option>
+                        <option>Apartamento</option>
+                        <option>Imóvel comercial</option>
+                        <option>Outro</option>
+                      </select>
+                    </label>
+                    <label className="quote-field">
+                      <span>Em que etapa está o imóvel?</span>
+                      <select
+                        value={quoteForm.projectStage}
+                        onChange={(event) => updateQuote("projectStage", event.target.value)}
+                        required
+                      >
+                        <option value="" disabled>Selecione uma opção</option>
+                        <option>Pronto para receber os móveis</option>
+                        <option>Em reforma</option>
+                        <option>Em construção</option>
+                        <option>Ainda estou planejando</option>
+                      </select>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset className="quote-fieldset">
+                  <legend><span>02</span> Onde e quando?</legend>
+                  <p className="quote-field-hint">Esses detalhes ajudam a entender o atendimento e o planejamento.</p>
+                  <div className="quote-form-grid">
+                    <label className="quote-field">
+                      <span>Cidade</span>
+                      <input
+                        type="text"
+                        value={quoteForm.city}
+                        onChange={(event) => updateQuote("city", event.target.value)}
+                        placeholder="Ex.: Goiânia"
+                        autoComplete="address-level2"
+                        required
+                      />
+                    </label>
+                    <label className="quote-field">
+                      <span>Bairro <small>(opcional)</small></span>
+                      <input
+                        type="text"
+                        value={quoteForm.neighborhood}
+                        onChange={(event) => updateQuote("neighborhood", event.target.value)}
+                        placeholder="Em qual bairro fica o imóvel?"
+                        autoComplete="address-level3"
+                      />
+                    </label>
+                    <label className="quote-field">
+                      <span>Medidas aproximadas <small>(opcional)</small></span>
+                      <input
+                        type="text"
+                        value={quoteForm.dimensions}
+                        onChange={(event) => updateQuote("dimensions", event.target.value)}
+                        placeholder="Ex.: parede de 3 m ou ambiente de 12 m²"
+                      />
+                    </label>
+                    <label className="quote-field">
+                      <span>Quando pretende começar?</span>
+                      <select
+                        value={quoteForm.timeline}
+                        onChange={(event) => updateQuote("timeline", event.target.value)}
+                      >
+                        <option>Ainda sem prazo definido</option>
+                        <option>O quanto antes</option>
+                        <option>Nos próximos 30 dias</option>
+                        <option>Em 1 a 3 meses</option>
+                        <option>Em 3 a 6 meses</option>
+                        <option>Estou apenas pesquisando</option>
+                      </select>
+                    </label>
+                    <label className="quote-field quote-field-full">
+                      <span>Faixa de investimento <small>(opcional)</small></span>
+                      <select
+                        value={quoteForm.budget}
+                        onChange={(event) => updateQuote("budget", event.target.value)}
+                      >
+                        <option>Prefiro conversar antes</option>
+                        <option>Até R$ 10 mil</option>
+                        <option>De R$ 10 mil a R$ 20 mil</option>
+                        <option>De R$ 20 mil a R$ 40 mil</option>
+                        <option>Acima de R$ 40 mil</option>
+                      </select>
+                    </label>
+                    <label className="quote-field quote-field-full">
+                      <span>Conte um pouco mais <small>(opcional)</small></span>
+                      <textarea
+                        rows={4}
+                        value={quoteForm.details}
+                        onChange={(event) => updateQuote("details", event.target.value)}
+                        placeholder="O que você gostaria de guardar, organizar ou transformar? Tem alguma preferência de cor, acabamento ou estilo?"
+                      />
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset className="quote-fieldset">
+                  <legend><span>03</span> Como podemos falar com você?</legend>
+                  <p className="quote-field-hint">Preencha seus dados para a equipe retornar sobre o orçamento.</p>
+                  <div className="quote-form-grid">
+                    <label className="quote-field">
+                      <span>Seu nome</span>
+                      <input
+                        type="text"
+                        value={quoteForm.name}
+                        onChange={(event) => updateQuote("name", event.target.value)}
+                        placeholder="Como podemos chamar você?"
+                        autoComplete="name"
+                        required
+                      />
+                    </label>
+                    <label className="quote-field">
+                      <span>WhatsApp com DDD</span>
+                      <input
+                        type="tel"
+                        value={quoteForm.phone}
+                        onChange={(event) => updateQuote("phone", event.target.value)}
+                        placeholder="(62) 99999-9999"
+                        autoComplete="tel"
+                        minLength={10}
+                        required
+                      />
+                    </label>
+                    <label className="quote-field quote-field-full">
+                      <span>E-mail <small>(opcional)</small></span>
+                      <input
+                        type="email"
+                        value={quoteForm.email}
+                        onChange={(event) => updateQuote("email", event.target.value)}
+                        placeholder="voce@email.com"
+                        autoComplete="email"
+                      />
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div className="quote-form-footer">
+                  <p><ShieldCheck size={16} /> Seus dados serão usados apenas para retornar sobre este orçamento.</p>
+                  <button className="button button-dark quote-submit" type="submit">
+                    Enviar solicitação <ArrowUpRight size={18} />
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
         </section>
