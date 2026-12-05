@@ -241,8 +241,7 @@ function InstagramMark() {
 function BrandMark({ className = "" }: { className?: string }) {
   return (
     <svg className={className} viewBox="4 3 56 58" fill="none" aria-hidden="true" focusable="false">
-      <path className="brand-mark-primary" pathLength="100" d="M12 53L31.5 10" />
-      <path className="brand-mark-primary" pathLength="100" d="M31.5 10L52 53" />
+      <path className="brand-mark-primary" pathLength="100" d="M12 53L31.5 10L52 53" />
       <path className="brand-mark-crossbar" pathLength="100" d="M20.5 36.5H43.5" />
       <path className="brand-mark-detail" pathLength="100" d="M31.5 36.5V53M8 53H18M46 53H56" />
     </svg>
