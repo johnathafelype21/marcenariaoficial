@@ -374,7 +374,7 @@ img { display: block; max-width: 100%; }
   .floating-social { width: 46px; height: 46px; }
   .floating-social svg { width: 22px; height: 22px; }
 }
-@media (prefers-reduced-motion: reduce) {
+@media not all {
   html { scroll-behavior: auto; }
 
   .reveal,
@@ -509,7 +509,7 @@ img { display: block; max-width: 100%; }
 }
 
 
-@media (prefers-reduced-motion: reduce) {
+@media not all {
   .quote-project-option,
   .quote-field input,
   .quote-field select,
@@ -683,7 +683,7 @@ img { display: block; max-width: 100%; }
   .brand-intro-content > p { font-size: 7px; letter-spacing: .15em; }
   .brand-intro-skip { top: max(16px, env(safe-area-inset-top)); right: 16px; min-height: 36px; }
 }
-@media (prefers-reduced-motion: reduce) {
+@media not all {
   .brand-intro { transition-duration: .01ms; }
   .brand-mark-intro .brand-mark-primary,
   .brand-mark-intro .brand-mark-crossbar,

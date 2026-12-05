@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Motion ignores prefers-reduced-motion (JS uses null MediaQueryList, CSS blocks are `@media not all`): owner wants animations for every visitor.

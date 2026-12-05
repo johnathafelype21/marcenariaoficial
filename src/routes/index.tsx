@@ -262,7 +262,7 @@ function BrandPresentation() {
   }, [visible]);
 
   useEffect(() => {
-    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const motionPreference = null as MediaQueryList | null;
     let leaveTimer = 0;
     let removeTimer = 0;
 
@@ -358,7 +358,7 @@ function Index() {
   useEffect(() => {
     const root = document.documentElement;
     const elements = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
-    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const motionPreference = null as MediaQueryList | null;
     let observer: IntersectionObserver | null = null;
 
     const revealEverything = () => {
@@ -442,7 +442,7 @@ function Index() {
   useEffect(() => {
     const root = document.documentElement;
     const gallery = document.querySelector<HTMLElement>(".intro-gallery-scroll");
-    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const motionPreference = null as MediaQueryList | null;
     let frame = 0;
     let reducedMotion = motionPreference?.matches ?? false;
 
