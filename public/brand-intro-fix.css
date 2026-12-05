@@ -1,40 +1,5 @@
-/* Abertura: o monograma entra como um símbolo completo, sem traços incompletos. */
-.brand-mark-intro {
-  opacity: 0;
-  transform: scale(.88);
-  transform-origin: center;
-  animation: ambientar-mark-reveal .82s .12s cubic-bezier(.2, .72, .22, 1) forwards;
-}
-
-.brand-mark-intro .brand-mark-primary,
-.brand-mark-intro .brand-mark-crossbar,
-.brand-mark-intro .brand-mark-detail {
-  stroke-dasharray: none;
-  stroke-dashoffset: 0;
-  animation: none;
-  opacity: 1;
-}
-
-@keyframes ambientar-mark-reveal {
-  0% {
-    opacity: 0;
-    transform: scale(.88);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brand-mark-intro {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-}
-
-/* Proporção e aproximação da assinatura, preservadas em todas as telas. */
+/* Ajustes de proporção e espaçamento da abertura. As animações de desenho
+   permanecem definidas no CSS principal, com os tempos originais. */
 .brand-intro-mark {
   width: 112px;
   height: 112px;
