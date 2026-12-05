@@ -238,31 +238,12 @@ function InstagramMark() {
   );
 }
 
-
 function BrandMark({ className = "" }: { className?: string }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 64 64"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        className="brand-mark-primary"
-        pathLength="100"
-        d="M12 53L31.5 10L52 53"
-      />
-      <path
-        className="brand-mark-crossbar"
-        pathLength="100"
-        d="M20.5 36.5H43.5"
-      />
-      <path
-        className="brand-mark-detail"
-        pathLength="100"
-        d="M31.5 36.5V53M8 53H18M46 53H56"
-      />
+    <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
+      <path className="brand-mark-primary" pathLength="100" d="M12 53L31.5 10L52 53" />
+      <path className="brand-mark-crossbar" pathLength="100" d="M20.5 36.5H43.5" />
+      <path className="brand-mark-detail" pathLength="100" d="M31.5 36.5V53M8 53H18M46 53H56" />
     </svg>
   );
 }
@@ -272,16 +253,9 @@ function BrandPresentation() {
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
-    const reducedMotion =
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    const leaveTimer = window.setTimeout(
-      () => setLeaving(true),
-      reducedMotion ? 180 : 2450,
-    );
-    const removeTimer = window.setTimeout(
-      () => setVisible(false),
-      reducedMotion ? 650 : 3300,
-    );
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const leaveTimer = window.setTimeout(() => setLeaving(true), reducedMotion ? 180 : 2450);
+    const removeTimer = window.setTimeout(() => setVisible(false), reducedMotion ? 650 : 3300);
 
     return () => {
       window.clearTimeout(leaveTimer);
@@ -510,10 +484,7 @@ function Index() {
       "E-mail: " + (quoteForm.email || "Não informado"),
       "",
       "SOBRE O PROJETO",
-      "Ambiente: " +
-        (quoteForm.projectType === "Outro"
-          ? quoteForm.otherProject
-          : quoteForm.projectType),
+      "Ambiente: " + (quoteForm.projectType === "Outro" ? quoteForm.otherProject : quoteForm.projectType),
       "Tipo de imóvel: " + quoteForm.propertyType,
       "Situação do imóvel: " + quoteForm.projectStage,
       "Cidade: " + quoteForm.city,
@@ -556,10 +527,7 @@ function Index() {
               </a>
             ))}
           </nav>
-          <a
-            className="header-cta"
-            href="#orcamento"
-          >
+          <a className="header-cta" href="#orcamento">
             <span>Solicitar orçamento</span>
             <ArrowUpRight size={16} />
           </a>
@@ -580,11 +548,7 @@ function Index() {
               <ArrowUpRight size={16} />
             </a>
           ))}
-          <a
-            className="mobile-nav-cta"
-            href="#orcamento"
-            onClick={closeMenu}
-          >
+          <a className="mobile-nav-cta" href="#orcamento" onClick={closeMenu}>
             Preencher formulário <ArrowUpRight size={17} />
           </a>
         </nav>
@@ -615,10 +579,7 @@ function Index() {
                 Móveis planejados sob medida, feitos para a sua rotina.
               </p>
               <div className="hero-actions">
-                <a
-                  className="button button-light"
-                  href="#orcamento"
-                >
+                <a className="button button-light" href="#orcamento">
                   Preencher formulário <ArrowUpRight size={18} />
                 </a>
                 <a className="text-link text-link-light" href="#ambientes">
@@ -859,11 +820,13 @@ function Index() {
                 </div>
               </div>
               <div className="quote-assurance">
-                <span><MessageCircle size={20} /></span>
+                <span>
+                  <MessageCircle size={20} />
+                </span>
                 <p>
                   <strong>Não precisa ter tudo definido.</strong>
-                  Se ainda não tiver medidas ou referências, tudo bem. Conte o que já sabe e a
-                  gente ajuda a organizar as próximas etapas.
+                  Se ainda não tiver medidas ou referências, tudo bem. Conte o que já sabe e a gente
+                  ajuda a organizar as próximas etapas.
                 </p>
               </div>
             </div>
@@ -879,7 +842,9 @@ function Index() {
 
               <form className="quote-form" onSubmit={submitQuote}>
                 <fieldset className="quote-fieldset">
-                  <legend><span>01</span> O que você deseja planejar?</legend>
+                  <legend>
+                    <span>01</span> O que você deseja planejar?
+                  </legend>
                   <p className="quote-field-hint">Escolha o ambiente principal do seu projeto.</p>
                   <div className="quote-project-grid">
                     {projectTypes.map((type, index) => (
@@ -900,7 +865,9 @@ function Index() {
                         />
                         <span className="quote-project-number">0{index + 1}</span>
                         <span className="quote-project-name">{type}</span>
-                        <span className="quote-project-check"><Check size={14} /></span>
+                        <span className="quote-project-check">
+                          <Check size={14} />
+                        </span>
                       </label>
                     ))}
                   </div>
@@ -924,7 +891,9 @@ function Index() {
                         onChange={(event) => updateQuote("propertyType", event.target.value)}
                         required
                       >
-                        <option value="" disabled>Selecione uma opção</option>
+                        <option value="" disabled>
+                          Selecione uma opção
+                        </option>
                         <option>Casa</option>
                         <option>Apartamento</option>
                         <option>Imóvel comercial</option>
@@ -949,7 +918,9 @@ function Index() {
                 </fieldset>
 
                 <fieldset className="quote-fieldset">
-                  <legend><span>02</span> Onde e quando?</legend>
+                  <legend>
+                    <span>02</span> Onde e quando?
+                  </legend>
                   <p className="quote-field-hint">
                     Esses detalhes ajudam a entender o atendimento e o planejamento.
                   </p>
@@ -966,7 +937,9 @@ function Index() {
                       />
                     </label>
                     <label className="quote-field">
-                      <span>Bairro <small>(opcional)</small></span>
+                      <span>
+                        Bairro <small>(opcional)</small>
+                      </span>
                       <input
                         type="text"
                         value={quoteForm.neighborhood}
@@ -976,7 +949,9 @@ function Index() {
                       />
                     </label>
                     <label className="quote-field">
-                      <span>Medidas aproximadas <small>(opcional)</small></span>
+                      <span>
+                        Medidas aproximadas <small>(opcional)</small>
+                      </span>
                       <input
                         type="text"
                         value={quoteForm.dimensions}
@@ -999,7 +974,9 @@ function Index() {
                       </select>
                     </label>
                     <label className="quote-field quote-field-full">
-                      <span>Faixa de investimento <small>(opcional)</small></span>
+                      <span>
+                        Faixa de investimento <small>(opcional)</small>
+                      </span>
                       <select
                         value={quoteForm.budget}
                         onChange={(event) => updateQuote("budget", event.target.value)}
@@ -1012,7 +989,9 @@ function Index() {
                       </select>
                     </label>
                     <label className="quote-field quote-field-full">
-                      <span>Conte um pouco mais <small>(opcional)</small></span>
+                      <span>
+                        Conte um pouco mais <small>(opcional)</small>
+                      </span>
                       <textarea
                         rows={4}
                         value={quoteForm.details}
@@ -1027,7 +1006,9 @@ function Index() {
                 </fieldset>
 
                 <fieldset className="quote-fieldset">
-                  <legend><span>03</span> Como podemos falar com você?</legend>
+                  <legend>
+                    <span>03</span> Como podemos falar com você?
+                  </legend>
                   <p className="quote-field-hint">
                     Preencha seus dados para a equipe retornar sobre o orçamento.
                   </p>
@@ -1056,7 +1037,9 @@ function Index() {
                       />
                     </label>
                     <label className="quote-field quote-field-full">
-                      <span>E-mail <small>(opcional)</small></span>
+                      <span>
+                        E-mail <small>(opcional)</small>
+                      </span>
                       <input
                         type="email"
                         value={quoteForm.email}

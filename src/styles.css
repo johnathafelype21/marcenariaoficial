@@ -740,3 +740,31 @@ img { display: block; max-width: 100%; }
     min-height: 40px;
   }
 }
+
+
+/* Ajustes de composição da abertura para telas baixas e orientação horizontal */
+.brand-intro {
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding: max(24px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+}
+.brand-intro-content { width: min(100%, 560px); }
+.brand-intro-mark { filter: drop-shadow(0 12px 28px rgba(201,169,143,.08)); }
+.brand-intro-wordmark strong { white-space: nowrap; }
+.brand-intro-content > p { max-width: 90vw; }
+@media (max-height: 620px) and (orientation: landscape) {
+  .brand-intro-content { padding: 12px 20px; }
+  .brand-intro-mark { width: 64px; height: 64px; margin-bottom: 10px; }
+  .brand-intro-wordmark strong { font-size: clamp(32px, 7vh, 44px); }
+  .brand-intro-wordmark span { margin-top: 8px; font-size: 7px; }
+  .brand-intro-rule { margin-top: 16px; }
+  .brand-intro-content > p { margin-top: 12px; font-size: 7px; }
+  .brand-intro-skip { top: max(8px, env(safe-area-inset-top)); right: 12px; min-height: 32px; }
+}
+@media (max-width: 380px) {
+  .brand-intro-mark { width: 78px; height: 78px; }
+  .brand-intro-wordmark strong { font-size: 39px; }
+  .brand-intro-wordmark span { letter-spacing: .22em; }
+  .brand-intro-content > p { font-size: 6px; letter-spacing: .12em; }
+}
